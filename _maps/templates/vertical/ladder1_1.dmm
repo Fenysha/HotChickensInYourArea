@@ -1,0 +1,783 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/closed/indestructible/hotelwall{
+	color = "#000000";
+	name = "darkness"
+	},
+/area/vertical_shaft)
+"d" = (
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
+/area/vertical_shaft)
+"e" = (
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"h" = (
+/obj/structure/vertical_vent,
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"i" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/junction{
+	dir = 4;
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"k" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 9;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/corner{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 4
+	},
+/area/vertical_shaft)
+"l" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 2;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 4
+	},
+/area/vertical_shaft)
+"m" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 6;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/corner,
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
+/area/vertical_shaft)
+"n" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 2;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
+/area/vertical_shaft)
+"v" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+	icon_state = "11,30";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"w" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 9;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/corner{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 4
+	},
+/area/vertical_shaft)
+"x" = (
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 1
+	},
+/turf/open/floor/iron/shuttle/exploration/corner,
+/area/vertical_shaft)
+"A" = (
+/obj/structure/decorative{
+	icon_state = "ladder11";
+	name = "ladder";
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/catwalk_floor/iron_smooth{
+	desc = null;
+	base_icon_state = "stairs-old";
+	icon_state = "stairs-old";
+	icon = 'modular_zubbers/icons/turf/floors/floors.dmi';
+	name = "ladder"
+	},
+/area/vertical_shaft)
+"B" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/junction{
+	dir = 8;
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"E" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 4
+	},
+/area/vertical_shaft)
+"F" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 10;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/corner{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 4
+	},
+/area/vertical_shaft)
+"H" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 1
+	},
+/area/vertical_shaft)
+"M" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 5;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/corner{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
+/area/vertical_shaft)
+"N" = (
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 4
+	},
+/area/vertical_shaft)
+"R" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+	icon_state = "11,31";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"V" = (
+/obj/structure/vertical_lamp/riser,
+/turf/open/floor/circuit/off,
+/area/vertical_shaft)
+"X" = (
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 1
+	},
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 8
+	},
+/area/vertical_shaft)
+
+(1,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(2,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(3,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(4,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(5,1,1) = {"
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+R
+"}
+(6,1,1) = {"
+V
+e
+e
+e
+e
+e
+e
+e
+i
+e
+e
+e
+e
+e
+e
+i
+V
+e
+e
+e
+e
+e
+e
+e
+e
+i
+h
+i
+e
+e
+e
+e
+"}
+(7,1,1) = {"
+x
+N
+N
+N
+N
+N
+N
+N
+F
+l
+l
+l
+l
+l
+l
+k
+x
+N
+N
+N
+N
+N
+N
+N
+N
+F
+l
+w
+N
+N
+N
+E
+"}
+(8,1,1) = {"
+X
+d
+d
+d
+d
+d
+d
+d
+d
+d
+d
+d
+d
+d
+d
+H
+X
+d
+d
+d
+d
+d
+d
+d
+d
+d
+d
+d
+d
+d
+d
+H
+"}
+(9,1,1) = {"
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+A
+"}
+(10,1,1) = {"
+x
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+E
+x
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+E
+"}
+(11,1,1) = {"
+X
+d
+d
+d
+m
+n
+n
+M
+d
+d
+d
+d
+d
+d
+d
+H
+X
+d
+m
+n
+n
+n
+n
+n
+n
+n
+M
+d
+d
+d
+d
+H
+"}
+(12,1,1) = {"
+V
+e
+e
+e
+B
+e
+h
+B
+e
+e
+e
+e
+e
+e
+e
+e
+V
+e
+B
+e
+e
+e
+e
+e
+e
+e
+B
+e
+e
+e
+e
+e
+"}
+(13,1,1) = {"
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+v
+"}
+(14,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(15,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(16,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(17,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
