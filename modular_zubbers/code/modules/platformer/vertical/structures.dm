@@ -369,7 +369,7 @@
 	return interact_with_atom(interacting_with, user, modifiers)
 
 /obj/item/vertical/chalk/proc/use_chalk(mob/living/user)
-	var/datum/component/platformer/mode = user.GetComponent(/datum/component/platformer)a
+	var/datum/component/platformer/mode = user.GetComponent(/datum/component/platformer)
 	if(!mode)
 		return FALSE
 	mode.stamina = list(100, 100)
