@@ -862,6 +862,18 @@
 /atom/MouseEntered(location, control, params)
 	SSmouse_entered.hovers[usr.client] = src
 
+/atom/MouseExited(location, control, params)
+	if(!HAS_TRAIT(usr, TRAIT_PLATFORMER_ACTIVE))
+		return
+	var/client/user = usr.client
+	if(!user)
+		return
+	if(SSmouse_entered.hovers[user] == src)
+		SSmouse_entered.hovers[user] = null
+	var/datum/component/platformer/platformer = usr.GetComponent(/datum/component/platformer)
+	if(platformer.hover_ref?.resolve() == src)
+		platformer.on_hover(usr, null)
+
 /// Fired whenever this atom is the most recent to be hovered over in the tick.
 /// Preferred over MouseEntered if you do not need information such as the position of the mouse.
 /// Especially because this is deferred over a tick, do not trust that `client` is not null.

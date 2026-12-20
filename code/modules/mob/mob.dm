@@ -1309,6 +1309,8 @@ GAME_VERB_NATIVE(/mob, DisDblClick, ".dblclick", null, argu = null as anything, 
 			client.mouse_pointer_icon = E.mouse_pointer
 	if(client.mouse_override_icon)
 		client.mouse_pointer_icon = client.mouse_override_icon
+	if(client.platformer_hand_cursor)
+		client.mouse_pointer_icon = client.platformer_hand_cursor
 
 /**
  * Can this mob see in the dark

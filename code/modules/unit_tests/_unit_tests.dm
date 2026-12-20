@@ -386,6 +386,7 @@
 // SPLURT EDIT START
 #include "~splurt\underwear_items.dm"
 #include "~zubbers\antag_prompt_timing.dm"
+#include "~zubbers\platformer.dm"
 #include "~zubbers\vitezstvi_turret_flags.dm"
 // SPLURT EDIT END
 // END_INCLUDE

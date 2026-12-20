@@ -107,6 +107,8 @@
 	var/mouse_down_icon = null
 	///used to override the mouse cursor so it doesnt get reset
 	var/mouse_override_icon = null
+	/// Per-client cursor for a reachable platformer handhold.
+	var/platformer_hand_cursor
 
 	///Used for ip intel checking to identify evaders, disabled because of issues with traffic
 	var/ip_intel = "Disabled"

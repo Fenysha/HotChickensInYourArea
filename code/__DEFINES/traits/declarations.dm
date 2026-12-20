@@ -797,6 +797,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 ///Movement type traits for movables. See elements/movetype_handler.dm
 #define TRAIT_MOVE_GROUND "move_ground"
 #define TRAIT_MOVE_FLYING "move_flying"
+/// Uses platformer gravity and cannot initiate normal z-level flight.
+#define TRAIT_PLATFORMER_ACTIVE "platformer_active"
 #define TRAIT_MOVE_VENTCRAWLING "move_ventcrawling"
 #define TRAIT_MOVE_FLOATING "move_floating"
 #define TRAIT_MOVE_PHASING "move_phasing"

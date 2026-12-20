@@ -37,6 +37,10 @@
 
 /// Manually clears any held keys, in case due to lag or other undefined behavior a key gets stuck.
 /client/proc/reset_held_keys()
+	if(HAS_TRAIT(mob, TRAIT_PLATFORMER_ACTIVE))
+		var/datum/component/platformer/platformer = mob.GetComponent(/datum/component/platformer)
+		platformer.charge_start = null
+
 	for(var/key in keys_held)
 		keyUp(key)
 

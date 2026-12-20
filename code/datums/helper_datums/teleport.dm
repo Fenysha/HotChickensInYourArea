@@ -187,7 +187,7 @@
 	if(!floor_gas_mixture)
 		return
 
-	var/static/list/gases_to_check = list(
+	var/list/gases_to_check = list(
 		/datum/gas/oxygen = list(/obj/item/organ/lungs::safe_oxygen_min, 100),
 		/datum/gas/nitrogen,
 		/datum/gas/carbon_dioxide = list(0, /obj/item/organ/lungs::safe_co2_max)
