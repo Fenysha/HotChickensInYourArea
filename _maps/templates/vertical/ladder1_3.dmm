@@ -1,6 +1,6 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "a" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "11,30";
 	color = "#666666"
 	},
@@ -58,7 +58,7 @@
 	},
 /area/vertical_shaft)
 "D" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "11,31";
 	color = "#666666"
 	},

@@ -36,7 +36,7 @@
 	},
 /area/vertical_shaft)
 "eg" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "8,62";
 	color = "#666666";
 	dir = 8
@@ -215,6 +215,15 @@
 	dir = 1
 	},
 /area/vertical_shaft)
+"sj" = (
+/obj/structure/steam_vent{
+	color = "#666666"
+	},
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,31";
+	color = "#666666"
+	},
+/area/vertical_shaft)
 "tN" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
 	mouse_opacity = 0
@@ -238,7 +247,7 @@
 /turf/open/floor/plating/elevatorshaft,
 /area/vertical_shaft)
 "wo" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "14,13";
 	color = "#666666";
 	dir = 8
@@ -246,7 +255,7 @@
 /area/vertical_shaft)
 "xv" = (
 /obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "14,13";
 	color = "#666666";
 	dir = 1
@@ -258,6 +267,15 @@
 	},
 /turf/open/floor/iron/shuttle/exploration/doubleside{
 	dir = 4
+	},
+/area/vertical_shaft)
+"yA" = (
+/obj/structure/steam_vent{
+	color = "#666666"
+	},
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,30";
+	color = "#666666"
 	},
 /area/vertical_shaft)
 "AW" = (
@@ -293,7 +311,7 @@
 /turf/open/floor/iron/shuttle/exploration/uside,
 /area/vertical_shaft)
 "BH" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "8,52";
 	color = "#666666";
 	dir = 4
@@ -331,7 +349,7 @@
 /turf/open/floor/plating/elevatorshaft,
 /area/vertical_shaft)
 "FY" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "11,30";
 	color = "#666666"
 	},
@@ -494,8 +512,14 @@
 	dir = 8
 	},
 /area/vertical_shaft)
+"Px" = (
+/obj/structure/steam_vent{
+	color = "#666666"
+	},
+/turf/closed/wall,
+/area/vertical_shaft)
 "QH" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "11,31";
 	color = "#666666"
 	},
@@ -532,7 +556,7 @@
 /area/vertical_shaft)
 "TG" = (
 /obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "14,13";
 	color = "#666666";
 	dir = 4
@@ -557,7 +581,7 @@
 /area/vertical_shaft)
 "VI" = (
 /obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "14,13";
 	color = "#666666"
 	},
@@ -712,10 +736,10 @@ TK
 ox
 ox
 ox
+Px
 ox
 ox
-ox
-ox
+Px
 ox
 ox
 ox
@@ -743,7 +767,7 @@ TK
 TK
 TK
 TK
-ox
+Px
 YB
 Eq
 Eq
@@ -790,7 +814,7 @@ TG
 QH
 QH
 QH
-QH
+sj
 QH
 QH
 QH
@@ -1045,7 +1069,7 @@ FY
 FY
 FY
 FY
-FY
+yA
 FY
 FY
 FY

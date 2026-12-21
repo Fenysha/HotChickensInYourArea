@@ -53,6 +53,15 @@
 	dir = 4
 	},
 /area/vertical_shaft)
+"dy" = (
+/obj/structure/steam_vent{
+	color = "#666666"
+	},
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,30";
+	color = "#666666"
+	},
+/area/vertical_shaft)
 "dE" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/junction{
 	dir = 8;
@@ -73,7 +82,7 @@
 /area/vertical_shaft)
 "fy" = (
 /obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "14,13";
 	color = "#666666";
 	dir = 1
@@ -81,7 +90,7 @@
 /area/vertical_shaft)
 "fL" = (
 /obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "14,13";
 	color = "#666666"
 	},
@@ -301,7 +310,7 @@
 	},
 /area/vertical_shaft)
 "BO" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "11,30";
 	color = "#666666"
 	},
@@ -321,7 +330,7 @@
 	},
 /area/vertical_shaft)
 "CG" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "8,62";
 	color = "#666666";
 	dir = 8
@@ -422,7 +431,7 @@
 	},
 /area/vertical_shaft)
 "NG" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "8,52";
 	color = "#666666";
 	dir = 4
@@ -453,6 +462,15 @@
 	name = "void"
 	},
 /area/vertical_shaft)
+"OX" = (
+/obj/structure/steam_vent{
+	color = "#666666"
+	},
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,31";
+	color = "#666666"
+	},
+/area/vertical_shaft)
 "PM" = (
 /turf/open/floor/iron/shuttle/exploration/corner{
 	dir = 8
@@ -471,7 +489,7 @@
 /turf/open/floor/plating/elevatorshaft,
 /area/vertical_shaft)
 "Tb" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "11,31";
 	color = "#666666"
 	},
@@ -681,6 +699,7 @@ Tb
 NG
 Tb
 Tb
+OX
 Tb
 Tb
 Tb
@@ -699,8 +718,7 @@ Tb
 Tb
 Tb
 Tb
-Tb
-Tb
+OX
 Tb
 Tb
 Tb
@@ -964,7 +982,7 @@ BO
 BO
 BO
 BO
-BO
+dy
 BO
 BO
 BO

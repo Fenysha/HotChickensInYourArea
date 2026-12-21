@@ -13,6 +13,15 @@
 "e" = (
 /turf/open/floor/plating/elevatorshaft,
 /area/vertical_shaft)
+"f" = (
+/obj/structure/steam_vent{
+	color = "#666666"
+	},
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,30";
+	color = "#666666"
+	},
+/area/vertical_shaft)
 "h" = (
 /obj/structure/vertical_vent,
 /turf/open/floor/plating/elevatorshaft,
@@ -86,7 +95,7 @@
 	},
 /area/vertical_shaft)
 "v" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "11,30";
 	color = "#666666"
 	},
@@ -184,8 +193,17 @@
 	dir = 4
 	},
 /area/vertical_shaft)
+"Q" = (
+/obj/structure/steam_vent{
+	color = "#666666"
+	},
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,31";
+	color = "#666666"
+	},
+/area/vertical_shaft)
 "R" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "11,31";
 	color = "#666666"
 	},
@@ -343,7 +361,7 @@ a
 R
 R
 R
-R
+Q
 R
 R
 R
@@ -628,7 +646,7 @@ v
 v
 v
 v
-v
+f
 v
 v
 v
