@@ -11,6 +11,15 @@
 	},
 /turf/open/floor/plating/elevatorshaft,
 /area/vertical_shaft)
+"cp" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
+	mouse_opacity = 0
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
+	mouse_opacity = 0
+	},
+/turf/open/floor/iron/shuttle/exploration,
+/area/vertical_shaft)
 "cF" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/manifold{
 	dir = 8;
@@ -259,6 +268,7 @@
 /obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
 	target_type = /turf
 	},
+/obj/structure/marker_beacon/burgundy,
 /turf/open/floor/plating/elevatorshaft,
 /area/vertical_shaft)
 "Bf" = (
@@ -581,6 +591,7 @@
 /obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
 	target_type = /turf
 	},
+/obj/structure/marker_beacon/burgundy,
 /turf/open/floor/plating/elevatorshaft,
 /area/vertical_shaft)
 "YQ" = (
@@ -785,8 +796,8 @@ QH
 QH
 QH
 QH
-BH
 QH
+BH
 QH
 "}
 (6,1,1) = {"
@@ -819,8 +830,8 @@ Sq
 vp
 vp
 vp
+Oz
 VI
-vp
 vp
 "}
 (7,1,1) = {"
@@ -919,8 +930,8 @@ IK
 ZP
 aB
 aB
-aB
-aB
+ZP
+cp
 oL
 oL
 oL
@@ -1023,8 +1034,8 @@ vp
 vp
 vp
 vp
+Oz
 xv
-vp
 vp
 "}
 (13,1,1) = {"
@@ -1057,8 +1068,8 @@ FY
 FY
 FY
 FY
-eg
 FY
+eg
 FY
 "}
 (14,1,1) = {"

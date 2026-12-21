@@ -1,19 +1,151 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"at" = (
-/obj/structure/vertical_lamp/riser,
-/turf/open/floor/circuit/off,
-/area/space)
-"cp" = (
+"aT" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
+	mouse_opacity = 0
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
+	mouse_opacity = 0
+	},
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 1
+	},
+/area/vertical_shaft)
+"bH" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 4
+	},
+/area/vertical_shaft)
+"bI" = (
+/obj/effect/turf_decal/stripes/white/corner{
+	dir = 4
+	},
+/turf/open/floor/iron/shuttle/exploration/doubleside{
+	dir = 4
+	},
+/area/vertical_shaft)
+"bJ" = (
+/turf/open/floor/iron/shuttle/exploration/invertcorner_side{
+	dir = 4
+	},
+/area/vertical_shaft)
+"cx" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 2
+	},
+/area/vertical_shaft)
+"cR" = (
+/turf/closed/indestructible/hotelwall{
+	color = "#000000";
+	name = "darkness"
+	},
+/area/vertical_shaft)
+"cU" = (
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 1
+	},
+/turf/open/floor/iron/shuttle/exploration/corner,
+/area/vertical_shaft)
+"df" = (
+/obj/effect/turf_decal/stripes/white/corner{
+	dir = 1
+	},
+/turf/open/floor/iron/shuttle/exploration/doubleside{
+	dir = 4
+	},
+/area/vertical_shaft)
+"dE" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/junction{
+	dir = 8;
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"eL" = (
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 4
+	},
+/turf/open/floor/iron/shuttle/exploration/doubleside{
+	dir = 4
+	},
+/area/vertical_shaft)
+"fy" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
+/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+	icon_state = "14,13";
+	color = "#666666";
+	dir = 1
+	},
+/area/vertical_shaft)
+"fL" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
+/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+	icon_state = "14,13";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"fR" = (
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 1
+	},
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 8
+	},
+/area/vertical_shaft)
+"gK" = (
 /turf/open/floor/iron/shuttle/exploration/invertcorner_side_flipped{
 	dir = 8
 	},
-/area/space)
-"dL" = (
+/area/vertical_shaft)
+"iB" = (
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 8
+	},
+/turf/open/floor/iron/shuttle/exploration/doubleside{
+	dir = 4
+	},
+/area/vertical_shaft)
+"kQ" = (
+/turf/open/floor/iron/shuttle/exploration/uside{
+	dir = 1
+	},
+/area/vertical_shaft)
+"lw" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 4;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 1
+	},
+/obj/effect/turf_decal/stripes/white/line,
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
 /turf/open/floor/iron/shuttle/exploration/side{
 	dir = 4
 	},
-/area/space)
-"eE" = (
+/area/vertical_shaft)
+"lG" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
+	mouse_opacity = 0
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
+	mouse_opacity = 0
+	},
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 8
+	},
+/area/vertical_shaft)
+"nl" = (
+/turf/open/floor/iron/shuttle/exploration/corner,
+/area/vertical_shaft)
+"nA" = (
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 1
+	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
 	mouse_opacity = 0
 	},
@@ -21,18 +153,79 @@
 	mouse_opacity = 0
 	},
 /turf/open/floor/iron/shuttle/exploration/uside{
-	dir = 8
+	dir = 4
 	},
-/area/space)
-"eO" = (
-/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
-	icon_state = "14,13";
-	color = "#666666";
+/area/vertical_shaft)
+"qJ" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 4;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/line{
 	dir = 1
 	},
-/area/space)
-"fG" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
+/area/vertical_shaft)
+"sl" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 4;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/line,
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 4
+	},
+/area/vertical_shaft)
+"tJ" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 10;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/corner{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/iron/shuttle/exploration/doubleside{
+	dir = 4
+	},
+/area/vertical_shaft)
+"tQ" = (
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 8
+	},
+/turf/open/floor/iron/shuttle/exploration/uside{
+	dir = 1
+	},
+/area/vertical_shaft)
+"uo" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
+	mouse_opacity = 0
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
+	mouse_opacity = 0
+	},
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/vertical_shaft)
+"uy" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
+	mouse_opacity = 0
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
+	mouse_opacity = 0
+	},
+/turf/open/floor/iron/shuttle/exploration/corner,
+/area/vertical_shaft)
+"wu" = (
 /obj/structure/decorative{
 	icon_state = "ladder11";
 	name = "ladder";
@@ -48,129 +241,101 @@
 	icon = 'modular_zubbers/icons/turf/floors/floors.dmi';
 	name = "ladder"
 	},
-/area/space)
-"gx" = (
-/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
-	dir = 4;
-	mouse_opacity = 0
-	},
+/area/vertical_shaft)
+"xg" = (
 /obj/effect/turf_decal/stripes/white/line{
 	dir = 1
 	},
-/obj/effect/turf_decal/stripes/white/line,
-/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
-	target_type = /turf
-	},
-/turf/open/floor/iron/shuttle/exploration/side{
-	dir = 4
-	},
-/area/space)
-"hB" = (
-/turf/open/floor/iron/shuttle/exploration/corner_invcorner{
-	dir = 4
-	},
-/area/space)
-"id" = (
+/turf/open/floor/iron/shuttle/exploration/uside,
+/area/vertical_shaft)
+"yd" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
 	mouse_opacity = 0
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
 	mouse_opacity = 0
 	},
-/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
-	target_type = /turf
+/turf/open/floor/iron/shuttle/exploration/uside{
+	dir = 8
 	},
-/turf/open/floor/plating/elevatorshaft,
-/area/space)
-"iK" = (
+/area/vertical_shaft)
+"yq" = (
 /obj/effect/turf_decal/stripes/white/corner{
 	dir = 8
 	},
 /turf/open/floor/iron/shuttle/exploration/doubleside{
 	dir = 4
 	},
-/area/space)
-"kW" = (
-/obj/effect/turf_decal/stripes/white/corner{
-	dir = 1
-	},
+/area/vertical_shaft)
+"zD" = (
 /turf/open/floor/iron/shuttle/exploration/doubleside{
 	dir = 4
 	},
-/area/space)
-"lU" = (
-/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
-	dir = 5;
-	mouse_opacity = 0
-	},
-/obj/effect/turf_decal/stripes/white/corner{
+/area/vertical_shaft)
+"Al" = (
+/obj/effect/turf_decal/stripes/white/corner,
+/turf/open/floor/iron/shuttle/exploration/doubleside{
 	dir = 4
+	},
+/area/vertical_shaft)
+"AO" = (
+/obj/structure/lattice/catwalk/mining{
+	mouse_opacity = 0
 	},
 /obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
 	target_type = /turf
 	},
-/turf/open/floor/iron/shuttle/exploration/doubleside{
-	dir = 4
+/obj/structure/railing{
+	mouse_opacity = 0
 	},
-/area/space)
-"op" = (
+/turf/open/floor/black{
+	name = "void"
+	},
+/area/vertical_shaft)
+"AV" = (
 /obj/effect/turf_decal/stripes/white/line{
 	dir = 1
 	},
-/turf/open/floor/iron/shuttle/exploration/corner{
-	dir = 8
+/turf/open/floor/iron/shuttle/exploration/uside{
+	dir = 4
 	},
-/area/space)
-"ps" = (
+/area/vertical_shaft)
+"BO" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+	icon_state = "11,30";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"BY" = (
+/turf/open/floor/iron/shuttle/exploration/uside,
+/area/vertical_shaft)
+"Cl" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
+	mouse_opacity = 0
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
+	mouse_opacity = 0
+	},
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 4
+	},
+/area/vertical_shaft)
+"CG" = (
 /turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
 	icon_state = "8,62";
 	color = "#666666";
 	dir = 8
 	},
-/area/space)
-"pF" = (
-/obj/effect/turf_decal/stripes/white/line{
-	dir = 1
+/area/vertical_shaft)
+"DC" = (
+/turf/open/floor/iron/shuttle/exploration/invertcorner_side{
+	dir = 8
 	},
-/turf/open/floor/iron/shuttle/exploration/uside,
-/area/space)
-"ra" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
-	icon_state = "8,52";
-	color = "#666666";
-	dir = 4
-	},
-/area/space)
-"rE" = (
-/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
-	icon_state = "14,13";
-	color = "#666666"
-	},
-/area/space)
-"sD" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
-	mouse_opacity = 0
-	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
-	mouse_opacity = 0
-	},
-/turf/open/floor/catwalk_floor/iron_dark,
-/area/space)
-"tl" = (
-/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
-	dir = 4;
-	mouse_opacity = 0
-	},
-/obj/effect/turf_decal/stripes/white/line,
-/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
-	target_type = /turf
-	},
-/turf/open/floor/iron/shuttle/exploration/side{
-	dir = 4
-	},
-/area/space)
-"vt" = (
+/area/vertical_shaft)
+"Ec" = (
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"Fi" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple{
 	dir = 4;
 	mouse_opacity = 0
@@ -182,32 +347,11 @@
 /obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
 	target_type = /turf
 	},
-/turf/open/floor/iron/shuttle/exploration/uside,
-/area/space)
-"wh" = (
-/turf/open/floor/iron/shuttle/exploration/corner{
-	dir = 8
-	},
-/area/space)
-"yT" = (
-/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
-	dir = 4;
-	mouse_opacity = 0
-	},
-/obj/effect/turf_decal/stripes/white/line,
-/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
-	target_type = /turf
-	},
 /turf/open/floor/iron/shuttle/exploration/side{
 	dir = 8
 	},
-/area/space)
-"yV" = (
-/turf/open/floor/iron/shuttle/exploration/corner{
-	dir = 4
-	},
-/area/space)
-"yZ" = (
+/area/vertical_shaft)
+"HV" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/junction{
 	dir = 4;
 	mouse_opacity = 0
@@ -216,34 +360,13 @@
 	target_type = /turf
 	},
 /turf/open/floor/plating/elevatorshaft,
-/area/space)
-"zq" = (
-/turf/open/floor/iron/shuttle/exploration/doubleside{
+/area/vertical_shaft)
+"IQ" = (
+/turf/open/floor/iron/shuttle/exploration/invertcorner_side_flipped{
 	dir = 4
 	},
-/area/space)
-"Bh" = (
-/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
-	dir = 10;
-	mouse_opacity = 0
-	},
-/obj/effect/turf_decal/stripes/white/corner{
-	dir = 8
-	},
-/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
-	target_type = /turf
-	},
-/turf/open/floor/iron/shuttle/exploration/doubleside{
-	dir = 4
-	},
-/area/space)
-"BM" = (
-/obj/effect/turf_decal/stripes/white/corner,
-/turf/open/floor/iron/shuttle/exploration/doubleside{
-	dir = 4
-	},
-/area/space)
-"BW" = (
+/area/vertical_shaft)
+"JZ" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple{
 	dir = 4;
 	mouse_opacity = 0
@@ -251,80 +374,15 @@
 /obj/effect/turf_decal/stripes/white/line{
 	dir = 1
 	},
+/obj/effect/turf_decal/stripes/white/line,
 /obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
 	target_type = /turf
-	},
-/turf/open/floor/iron/shuttle/exploration/side{
-	dir = 4
-	},
-/area/space)
-"CJ" = (
-/obj/effect/turf_decal/stripes/white/line{
-	dir = 8
 	},
 /turf/open/floor/iron/shuttle/exploration/doubleside{
 	dir = 4
 	},
-/area/space)
-"Ds" = (
-/obj/effect/turf_decal/stripes/white/line{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
-	mouse_opacity = 0
-	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
-	mouse_opacity = 0
-	},
-/turf/open/floor/iron/shuttle/exploration/uside{
-	dir = 4
-	},
-/area/space)
-"Ej" = (
-/turf/closed/indestructible/hotelwall{
-	color = "#000000";
-	name = "darkness"
-	},
-/area/space)
-"Er" = (
-/obj/effect/turf_decal/stripes/white/line{
-	dir = 8
-	},
-/turf/open/floor/iron/shuttle/exploration/uside{
-	dir = 1
-	},
-/area/space)
-"Et" = (
-/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
-	icon_state = "11,30";
-	color = "#666666"
-	},
-/area/space)
-"FG" = (
-/turf/open/floor/iron/shuttle/exploration/side{
-	dir = 8
-	},
-/area/space)
-"Gn" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
-	mouse_opacity = 0
-	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
-	mouse_opacity = 0
-	},
-/turf/open/floor/iron/shuttle/exploration/corner,
-/area/space)
-"Hz" = (
-/turf/open/floor/iron/shuttle/exploration/invertcorner_side{
-	dir = 8
-	},
-/area/space)
-"HV" = (
-/turf/open/floor/iron/shuttle/exploration/invertcorner_side_flipped{
-	dir = 4
-	},
-/area/space)
-"Iv" = (
+/area/vertical_shaft)
+"KX" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple{
 	dir = 9;
 	mouse_opacity = 0
@@ -338,8 +396,8 @@
 /turf/open/floor/iron/shuttle/exploration/doubleside{
 	dir = 4
 	},
-/area/space)
-"IP" = (
+/area/vertical_shaft)
+"Lu" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple{
 	dir = 4;
 	mouse_opacity = 0
@@ -347,123 +405,30 @@
 /obj/effect/turf_decal/stripes/white/line{
 	dir = 1
 	},
-/obj/effect/turf_decal/stripes/white/line,
 /obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
 	target_type = /turf
 	},
 /turf/open/floor/iron/shuttle/exploration/side{
-	dir = 8
-	},
-/area/space)
-"JG" = (
-/obj/structure/lattice/catwalk/mining{
-	mouse_opacity = 0
-	},
-/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_platform/grippable,
-/obj/structure/railing{
-	mouse_opacity = 0
-	},
-/turf/open/floor/black{
-	name = "void"
-	},
-/area/space)
-"Kn" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
-	mouse_opacity = 0
-	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
-	mouse_opacity = 0
-	},
-/turf/open/floor/iron/shuttle/exploration/corner{
 	dir = 4
 	},
-/area/space)
-"Kr" = (
-/obj/machinery/atmospherics/pipe/heat_exchanging/junction{
-	dir = 8;
-	mouse_opacity = 0
-	},
-/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
-	target_type = /turf
-	},
-/turf/open/floor/plating/elevatorshaft,
-/area/space)
-"LC" = (
-/obj/effect/turf_decal/stripes/white/line{
-	dir = 1
-	},
-/turf/open/floor/iron/shuttle/exploration/corner,
-/area/space)
-"LR" = (
-/obj/effect/turf_decal/stripes/white/corner{
+/area/vertical_shaft)
+"Mu" = (
+/obj/structure/vertical_lamp/riser,
+/turf/open/floor/circuit/off,
+/area/vertical_shaft)
+"Nq" = (
+/turf/open/floor/iron/shuttle/exploration/corner_invcorner{
 	dir = 4
 	},
-/turf/open/floor/iron/shuttle/exploration/doubleside{
-	dir = 4
-	},
-/area/space)
-"Mv" = (
-/obj/effect/turf_decal/stripes/white/line{
-	dir = 4
-	},
-/turf/open/floor/iron/shuttle/exploration/doubleside{
-	dir = 4
-	},
-/area/space)
-"ME" = (
+/area/vertical_shaft)
+"NG" = (
 /turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
-	icon_state = "11,31";
-	color = "#666666"
-	},
-/area/space)
-"TS" = (
-/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
-	dir = 4;
-	mouse_opacity = 0
-	},
-/obj/effect/turf_decal/stripes/white/line{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
-	target_type = /turf
-	},
-/turf/open/floor/iron/shuttle/exploration/side{
-	dir = 8
-	},
-/area/space)
-"Um" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
-	mouse_opacity = 0
-	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
-	mouse_opacity = 0
-	},
-/turf/open/floor/iron/shuttle/exploration/corner{
-	dir = 8
-	},
-/area/space)
-"Vi" = (
-/turf/open/floor/iron/shuttle/exploration/invertcorner_side{
+	icon_state = "8,52";
+	color = "#666666";
 	dir = 4
 	},
-/area/space)
-"VI" = (
-/turf/open/floor/iron/shuttle/exploration/corner{
-	dir = 1
-	},
-/area/space)
-"VS" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
-	mouse_opacity = 0
-	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
-	mouse_opacity = 0
-	},
-/turf/open/floor/iron/shuttle/exploration/corner{
-	dir = 1
-	},
-/area/space)
-"WF" = (
+/area/vertical_shaft)
+"NO" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple{
 	dir = 6;
 	mouse_opacity = 0
@@ -475,13 +440,63 @@
 /turf/open/floor/iron/shuttle/exploration/doubleside{
 	dir = 4
 	},
-/area/space)
-"XW" = (
-/turf/open/floor/iron/shuttle/exploration/uside{
+/area/vertical_shaft)
+"Ov" = (
+/obj/structure/lattice/catwalk/mining{
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_platform/grippable,
+/obj/structure/railing{
+	mouse_opacity = 0
+	},
+/turf/open/floor/black{
+	name = "void"
+	},
+/area/vertical_shaft)
+"PM" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 8
+	},
+/area/vertical_shaft)
+"SZ" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
+	mouse_opacity = 0
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"Tb" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/window/evac{
+	icon_state = "11,31";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"Wa" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
 	dir = 1
 	},
-/area/space)
-"YK" = (
+/area/vertical_shaft)
+"Wm" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 5;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/corner{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/iron/shuttle/exploration/doubleside{
+	dir = 4
+	},
+/area/vertical_shaft)
+"WU" = (
 /obj/effect/turf_decal/stripes/white/line{
 	dir = 1
 	},
@@ -491,589 +506,614 @@
 /turf/open/floor/iron/shuttle/exploration/corner_invcorner{
 	dir = 8
 	},
-/area/space)
-"ZM" = (
-/turf/open/floor/iron/shuttle/exploration/corner,
-/area/space)
-"ZY" = (
-/turf/open/floor/plating/elevatorshaft,
-/area/space)
+/area/vertical_shaft)
+"Yp" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 4;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/line,
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
+/area/vertical_shaft)
+"YD" = (
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
+/area/vertical_shaft)
+"YP" = (
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 1
+	},
+/turf/open/floor/iron/shuttle/exploration/uside{
+	dir = 8
+	},
+/area/vertical_shaft)
+"ZL" = (
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 4
+	},
+/area/vertical_shaft)
 
 (1,1,1) = {"
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
 "}
 (2,1,1) = {"
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
 "}
 (3,1,1) = {"
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
 "}
 (4,1,1) = {"
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
 "}
 (5,1,1) = {"
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ME
-ra
-ME
-ME
+Tb
+Tb
+NG
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+Tb
+NG
+Tb
 "}
 (6,1,1) = {"
-at
-ZY
-rE
-yZ
-ZY
-ZY
-ZY
-ZY
-yZ
-yZ
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-at
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-rE
-ZY
-ZY
+Mu
+Ov
+fL
+HV
+Ec
+Ec
+Ec
+Ec
+HV
+HV
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Mu
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ov
+fL
+Ec
 "}
 (7,1,1) = {"
-LC
-yV
-JG
-gx
-dL
-dL
-dL
-dL
-tl
-BW
-dL
-dL
-dL
-Kn
-sD
-id
-Ds
-id
-sD
-Gn
-dL
-Kn
-sD
-id
-id
-id
-sD
-Gn
-yV
-JG
-ZM
-yV
+AV
+Ov
+cx
+lw
+ZL
+ZL
+ZL
+ZL
+sl
+Lu
+ZL
+ZL
+ZL
+Cl
+uo
+SZ
+nA
+SZ
+uo
+uy
+ZL
+Cl
+uo
+SZ
+SZ
+SZ
+uo
+uy
+bH
+Ov
+nl
+bH
 "}
 (8,1,1) = {"
-op
-VI
-JG
-IP
-FG
-FG
-FG
-FG
-yT
-TS
-FG
-FG
-FG
-cp
-iK
-Er
-YK
-CJ
-kW
-Hz
-FG
-cp
-iK
-CJ
-CJ
-CJ
-kW
-Hz
-VI
-JG
-wh
-VI
+YP
+Ov
+PM
+Fi
+YD
+YD
+YD
+YD
+Yp
+qJ
+YD
+YD
+YD
+gK
+yq
+tQ
+WU
+iB
+df
+DC
+YD
+gK
+yq
+iB
+iB
+iB
+df
+DC
+Wa
+Ov
+PM
+Wa
 "}
 (9,1,1) = {"
-fG
-fG
-fG
-vt
-zq
-WF
-lU
-zq
-Bh
-Iv
-zq
-zq
-zq
-zq
-zq
-zq
-pF
-zq
-zq
-zq
-zq
-zq
-zq
-zq
-zq
-zq
-zq
-zq
-XW
-fG
-fG
-fG
+wu
+Ov
+BY
+JZ
+zD
+NO
+Wm
+zD
+tJ
+KX
+kQ
+AO
+BY
+zD
+zD
+kQ
+xg
+zD
+zD
+zD
+zD
+zD
+zD
+zD
+zD
+zD
+zD
+zD
+kQ
+wu
+wu
+wu
 "}
 (10,1,1) = {"
-LC
-yV
-JG
-gx
-dL
-tl
-BW
-dL
-dL
-Vi
-BM
-Mv
-Mv
-Mv
-LR
-hB
-LC
-Vi
-BM
-Mv
-Mv
-Mv
-LR
-HV
-dL
-dL
-dL
-dL
-yV
-JG
-ZM
-yV
+AV
+Ov
+cx
+lw
+ZL
+sl
+Lu
+ZL
+ZL
+bJ
+Al
+eL
+eL
+eL
+bI
+Nq
+cU
+bJ
+Al
+eL
+eL
+eL
+bI
+IQ
+ZL
+ZL
+ZL
+ZL
+bH
+Ov
+nl
+bH
 "}
 (11,1,1) = {"
-op
-VI
-JG
-IP
-FG
-yT
-TS
-FG
-FG
-VS
-sD
-id
-id
-id
-sD
-eE
-op
-VS
-sD
-id
-id
-id
-sD
-Um
-FG
-FG
-FG
-FG
-VI
-JG
-wh
-VI
+YP
+Ov
+PM
+Fi
+YD
+Yp
+qJ
+YD
+YD
+aT
+uo
+SZ
+SZ
+SZ
+uo
+yd
+fR
+aT
+uo
+SZ
+SZ
+SZ
+uo
+lG
+YD
+YD
+YD
+YD
+Wa
+Ov
+PM
+Wa
 "}
 (12,1,1) = {"
-at
-ZY
-eO
-Kr
-ZY
-Kr
-Kr
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-at
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-ZY
-eO
-ZY
-ZY
+Mu
+Ov
+fy
+dE
+Ec
+dE
+dE
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Mu
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ec
+Ov
+fy
+Ec
 "}
 (13,1,1) = {"
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-Et
-ps
-Et
-Et
+BO
+BO
+CG
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+BO
+CG
+BO
 "}
 (14,1,1) = {"
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
 "}
 (15,1,1) = {"
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
 "}
 (16,1,1) = {"
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
 "}
 (17,1,1) = {"
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
-Ej
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
+cR
 "}
