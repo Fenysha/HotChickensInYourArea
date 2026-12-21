@@ -21,6 +21,9 @@
 	. = ..()
 
 /obj/machinery/atmospherics/pipe/heat_exchanging/process_atmos()
+	// A runtime-loaded pipe can start processing while its network is being built.
+	if(!parent)
+		return
 	var/environment_temperature = 0
 	var/datum/gas_mixture/pipe_air = return_air()
 

@@ -12,6 +12,8 @@
 	var/level = 0
 	var/datum/vertical_section/section
 	var/best_height = 0
+	/// Height of the start of the current attempt. Height notices count from here.
+	var/start_height = 0
 	var/last_milestone = 0
 	var/last_gain_at = 0
 	/// Where the player came from and what they were holding.
@@ -26,7 +28,9 @@
 	var/echo_level
 	/// Clients currently shown the echo.
 	var/list/echo_viewers = list()
-	var/datum/vertical_sweeper/sweeper
+	var/datum/vertical_monster/monster
+	/// Closes the start behind the climber. Shown to this climber only.
+	var/list/image/shutter
 	var/datum/vertical_dispatcher/dispatcher
 	/// Levels whose supply box this player has emptied.
 	var/list/claimed_supplies = list()
@@ -51,9 +55,11 @@
 			stashed += held
 	ambience_channel = SSsounds.reserve_sound_channel_for_datum(src)
 	dispatcher = new(player)
-	sweeper = new(src)
+	monster = new(src)
 	ladder.climbers += src
 	RegisterSignal(player, COMSIG_PLATFORMER_STEPPED, PROC_REF(on_stepped))
+	RegisterSignal(player, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_pre_move))
+	RegisterSignal(player, COMSIG_PLATFORMER_CHECK_FLOOR, PROC_REF(on_check_floor))
 	RegisterSignal(player, COMSIG_LIVING_DEATH, PROC_REF(on_death))
 	RegisterSignal(player, COMSIG_MOVABLE_PRE_HEAR, PROC_REF(on_hear))
 	RegisterSignal(player, COMSIG_MOB_LOGIN, PROC_REF(on_login))
@@ -64,14 +70,15 @@
 /datum/component/vertical_climber/UnregisterFromParent()
 	var/mob/living/carbon/player = parent
 	STOP_PROCESSING(SSplatformer, src)
-	UnregisterSignal(player, list(COMSIG_PLATFORMER_STEPPED, COMSIG_LIVING_DEATH, COMSIG_MOVABLE_PRE_HEAR, COMSIG_MOB_LOGIN, COMSIG_MOB_LOGOUT))
+	UnregisterSignal(player, list(COMSIG_PLATFORMER_STEPPED, COMSIG_MOVABLE_PRE_MOVE, COMSIG_PLATFORMER_CHECK_FLOOR, COMSIG_LIVING_DEATH, COMSIG_MOVABLE_PRE_HEAR, COMSIG_MOB_LOGIN, COMSIG_MOB_LOGOUT))
 	ladder.climbers -= src
 	for(var/datum/component/vertical_climber/other as anything in ladder.climbers)
 		other.set_hidden(src, FALSE)
 	for(var/datum/component/vertical_climber/other as anything in hidden.Copy())
 		set_hidden(other, FALSE)
 	clear_echo()
-	QDEL_NULL(sweeper)
+	set_shutter(FALSE)
+	QDEL_NULL(monster)
 	QDEL_NULL(dispatcher)
 	if(player.client)
 		SEND_SOUND(player, sound(null, channel = ambience_channel))
@@ -79,7 +86,7 @@
 		player.pass_flags &= ~PASSMOB
 	if(!QDELETED(player))
 		player.set_platformer_mode(FALSE)
-		if(player.z == ladder.z)
+		if(player.z in ladder.z_levels)
 			player.forceMove(return_turf)
 	for(var/obj/item/held as anything in stashed)
 		if(QDELETED(held))
@@ -96,6 +103,7 @@
 	section = null
 	return_turf = null
 	stashed = null
+	shutter = null
 
 /datum/component/vertical_climber/proc/row()
 	var/mob/living/carbon/player = parent
@@ -106,33 +114,41 @@
 	return level * VERTICAL_SECTION_HEIGHT + row()
 
 /datum/component/vertical_climber/proc/begin_run(mob/living/carbon/player)
-	best_height = 0
-	last_milestone = 0
 	last_gain_at = world.time
 	claimed_supplies.Cut()
-	sweeper.sleep_again()
+	monster.sleep_again()
+	set_shutter(FALSE)
 	level = 0
 	section = ladder.section_at(0)
 	player.forceMove(ladder.start_tile())
 	player.set_platformer_mode(TRUE)
+	start_height = height()
+	best_height = start_height
+	last_milestone = 0
 	enter_level(player, 0, TRUE)
 	dispatcher.announce(DISPATCH_INTRO, forced = TRUE)
 
 /datum/component/vertical_climber/proc/enter_level(mob/living/carbon/player, new_level, fresh = FALSE)
 	var/datum/vertical_biome/old_biome = section.biome
+	var/old_level = level
 	level = new_level
 	section = ladder.section_at(level)
 	if(fresh || section.biome != old_biome)
 		var/datum/component/platformer/mode = player.GetComponent(/datum/component/platformer)
 		mode?.set_grade(player, section.biome.grade)
 		play_ambience(player)
-		if(!fresh && height() > best_height)
+		if(!fresh && level > old_level)
 			dispatcher.speak(section.biome.arrival_line, forced = TRUE)
+	if(level >= 1 && !shutter)
+		set_shutter(TRUE)
+	if(!monster.awake && section.biome.stage >= VERTICAL_MONSTER_STAGE && level > old_level)
+		monster.wake(height() - VERTICAL_MONSTER_HEAD_START)
+		dispatcher.announce(DISPATCH_MONSTER, forced = TRUE)
 	ladder.refresh_visibility()
 
 /datum/component/vertical_climber/proc/play_ambience(mob/living/carbon/player)
 	if(player.client)
-		SEND_SOUND(player, sound(section.biome.ambience, repeat = TRUE, wait = FALSE, volume = 35, channel = ambience_channel))
+		SEND_SOUND(player, sound(section.biome.ambience, repeat = TRUE, wait = FALSE, volume = VERTICAL_AMBIENCE_VOLUME, channel = ambience_channel))
 
 /datum/component/vertical_climber/proc/on_stepped(mob/living/carbon/player, step_x, step_y, delay)
 	SIGNAL_HANDLER
@@ -142,19 +158,56 @@
 		best_height = height()
 		last_gain_at = world.time
 
+/// The start cannot be entered again from above.
+/datum/component/vertical_climber/proc/on_pre_move(mob/living/carbon/player, atom/new_loc)
+	SIGNAL_HANDLER
+	if(level != 1 || !isturf(new_loc) || new_loc.z != section.z)
+		return
+	if(new_loc.y < section.base_y && new_loc.y <= player.y)
+		return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
+
+/datum/component/vertical_climber/proc/on_check_floor(mob/living/carbon/player, turf/location)
+	SIGNAL_HANDLER
+	if(level == 1 && location?.y == section.base_y)
+		return PLATFORMER_FLOOR_FOUND
+
+/// A hatch across the top of the start, only for the climber who has left it.
+/datum/component/vertical_climber/proc/set_shutter(closed)
+	var/mob/living/carbon/player = parent
+	if(!closed)
+		if(shutter)
+			player.client?.images -= shutter
+		shutter = null
+		return
+	if(shutter)
+		return
+	shutter = list()
+	var/datum/vertical_section/first = ladder.section_at(1)
+	for(var/column in 2 to VERTICAL_SECTION_WIDTH - 1)
+		var/image/plate = image(PLATFORMER_EFFECTS_ICON, ladder.tile_at(first, column, 0), "shutter", ABOVE_OBJ_LAYER)
+		plate.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+		plate.pixel_w = column < VERTICAL_CENTER_COLUMN ? -ICON_SIZE_X : ICON_SIZE_X
+		plate.alpha = 0
+		animate(plate, pixel_w = 0, alpha = 255, time = 0.4 SECONDS, easing = CUBIC_EASING | EASE_OUT)
+		shutter += plate
+	player.client?.images += shutter
+	player.playsound_local(ladder.tile_at(first, VERTICAL_CENTER_COLUMN, 0), 'sound/machines/blastdoor.ogg', 40, FALSE)
+
 /// Moves a player who walked into a copied row to the original of that row.
 /datum/component/vertical_climber/proc/keep_in_section(mob/living/carbon/player, step_x = 0, step_y = 0, delay = 0)
 	var/row = row()
 	if(row >= 1 && row <= VERTICAL_SECTION_HEIGHT)
 		return
 	var/shift = floor((row - 1) / VERTICAL_SECTION_HEIGHT)
+	if(level + shift < 0 || (level >= 1 && level + shift < 1))
+		return
 	var/turf/target = ladder.tile_at(ladder.section_at(level + shift), player.x - section.base_x + 1, row - shift * VERTICAL_SECTION_HEIGHT)
 	var/datum/component/platformer/mode = player.GetComponent(/datum/component/platformer)
 	if(mode)
 		mode.relocate(player, target, step_x, step_y, delay)
 	else
 		player.forceMove(target)
-	sweeper.lose_place()
+	monster.lose_place()
 	enter_level(player, level + shift)
 
 /datum/component/vertical_climber/process(seconds_per_tick)
@@ -164,7 +217,7 @@
 	var/column = player.x - section.base_x + 1
 	var/row = row()
 	// Admins and other outside forces may take the player away.
-	if(!isturf(player.loc) || player.z != ladder.z || column < 1 || column > VERTICAL_SECTION_WIDTH || row <= -VERTICAL_PAD || row > VERTICAL_SECTION_HEIGHT + VERTICAL_PAD)
+	if(!isturf(player.loc) || player.z != section.z || column < 1 || column > VERTICAL_SECTION_WIDTH || row <= -VERTICAL_PAD || row > VERTICAL_SECTION_HEIGHT + VERTICAL_PAD)
 		qdel(src)
 		return
 	keep_in_section(player)
@@ -172,25 +225,23 @@
 	var/obj/structure/vertical_vent/vent = locate() in player.loc
 	if(vent?.is_active())
 		vent.scald(player, seconds_per_tick)
-	if(best_height >= VERTICAL_SWEEPER_TRIGGER && !sweeper.awake)
-		sweeper.wake(height() - VERTICAL_SWEEPER_HEAD_START)
-		dispatcher.announce(DISPATCH_SWEEPER, forced = TRUE)
-	sweeper.advance(player, seconds_per_tick)
+	monster.advance(player, seconds_per_tick)
 	if(QDELETED(src) || player.stat == DEAD)
 		return
-	if(best_height >= last_milestone + VERTICAL_MILESTONE)
-		last_milestone = floor(best_height / VERTICAL_MILESTONE) * VERTICAL_MILESTONE
-		dispatcher.announce(DISPATCH_CLIMB, "[last_milestone] m")
-	else if(world.time > last_gain_at + 20 SECONDS)
-		last_gain_at = world.time
-		dispatcher.announce(DISPATCH_IDLE)
+	var/climbed = best_height - start_height
+	if(climbed >= last_milestone + VERTICAL_MILESTONE)
+		last_milestone = floor(climbed / VERTICAL_MILESTONE) * VERTICAL_MILESTONE
+		dispatcher.show_height(last_milestone)
+	if(world.time >= dispatcher.next_line_at)
+		dispatcher.announce(world.time > last_gain_at + 20 SECONDS ? DISPATCH_IDLE : DISPATCH_CLIMB)
 
 /datum/component/vertical_climber/proc/on_death(mob/living/carbon/player)
 	SIGNAL_HANDLER
 	clear_echo()
-	sweeper.sleep_again()
-	dispatcher.announce(DISPATCH_DEATH, "[best_height] m", forced = TRUE)
-	to_chat(player, span_boldnotice("You climbed [best_height] metres. The next attempt starts shortly."))
+	monster.sleep_again()
+	var/climbed = max(best_height - start_height, 0)
+	dispatcher.announce(DISPATCH_DEATH, "[climbed] m", forced = TRUE)
+	to_chat(player, span_boldnotice("You climbed [climbed] metres. The next attempt starts shortly."))
 	addtimer(CALLBACK(src, PROC_REF(retry)), VERTICAL_RESPAWN_DELAY, TIMER_UNIQUE | TIMER_OVERRIDE)
 
 /datum/component/vertical_climber/proc/retry()
@@ -216,6 +267,8 @@
 	SIGNAL_HANDLER
 	hidden.Cut()
 	play_ambience(player)
+	if(shutter)
+		player.client.images += shutter
 	ladder.refresh_visibility()
 
 /datum/component/vertical_climber/proc/on_logout(mob/living/carbon/player)

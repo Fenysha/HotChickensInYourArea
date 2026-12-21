@@ -5,25 +5,32 @@
 	else if(!current && stat != DEAD)
 		AddComponent(/datum/component/platformer)
 
-/client/proc/platformer_jump_input(key, pressed)
+/// Called first by keyDown and keyUp. Returns TRUE when the key belongs to the platformer.
+/client/proc/platformer_jump_input(key, pressed, mousepos_x, mousepos_y, sizex, sizey)
 	if(key != "Space" && key != " " && key != "Tab")
 		return FALSE
 	if(!HAS_TRAIT(mob, TRAIT_PLATFORMER_ACTIVE))
 		return FALSE
 	var/datum/component/platformer/mode = mob.GetComponent(/datum/component/platformer)
+	if(!mode)
+		return FALSE
 	if(key == "Tab")
 		if(pressed)
 			mode.toggle_pouch(mob)
 		return TRUE
+	mode.note_mouse_position(src, mousepos_x, mousepos_y, sizex, sizey)
 	if(pressed)
 		mode.on_key_down(mob, "Space")
 	else
-		mode.on_release(mob, src)
+		mode.on_release(mob)
 	return TRUE
 
+/// Runs every server tick, because jumps and falls are simulated rather than played back.
 PROCESSING_SUBSYSTEM_DEF(platformer)
 	name = "Platformer"
-	wait = PLATFORMER_STEP_DELAY
+	ss_flags = SS_NO_INIT | SS_KEEP_TIMING
+	priority = FIRE_PRIORITY_DEFAULT + 10
+	wait = 0.5
 
 /datum/movespeed_modifier/platformer_weight
 	multiplicative_slowdown = 0.25
@@ -34,11 +41,10 @@ PROCESSING_SUBSYSTEM_DEF(platformer)
 	var/list/grips = list(null, null)
 	var/list/stamina = list(100, 100)
 	var/list/grip_items = list(null, null)
+	/// The hand that closed last. The body follows it.
+	var/lead_hand
 	/// Ready markers keyed by their world atom.
 	var/list/ready_markers = list()
-	/// Hand overlays on the player's own sprite, shown to everyone who can see the player.
-	var/list/hand_overlays = list(null, null)
-	var/list/hand_overlay_keys = list(null, null)
 	var/list/pending_grabs = list(null, null)
 	var/list/grab_deadlines = list(0, 0)
 	var/turf/drop_platform
@@ -47,23 +53,25 @@ PROCESSING_SUBSYSTEM_DEF(platformer)
 	/// Only a real loss of support grants this window. A jump consumes it.
 	var/coyote_until = 0
 	var/charge_start
-	var/ascent = 0
-	var/ascent_cooldown = 0
 	var/next_climb = 0
 	var/next_trail = 0
+	var/next_visuals = 0
 	var/recovery_time = 0
-	var/grip_offset_x = 0
-	var/grip_offset_y = 0
-	var/grip_direction = NORTH
+	/// Set while gravity moves the player. Velocities are in tiles per second.
+	var/airborne = FALSE
+	var/vel_x = 0
+	var/vel_y = 0
+	/// Progress towards the next tile on each axis, in tiles.
+	var/sub_x = 0
+	var/sub_y = 0
+	/// Highest row of the current flight. Fall damage counts from here.
+	var/fall_peak_y = 0
+	/// Seconds spent falling without anything to land on.
 	var/fall_time = 0
-	var/swing_angle = 0
-	var/swing_phase = 0
-	var/jump_direction = NORTH
 	var/jumping = FALSE
-	var/jump_origin_y = 0
+	var/turf/launch_tile
 	var/grab_locked_until = 0
-	var/jump_scale = 1
-	var/image/jump_preview
+	var/whistled = FALSE
 	/// Tiles covered by the latest physics step, before any relocation.
 	var/last_step_x = 0
 	var/last_step_y = 0
@@ -109,6 +117,7 @@ PROCESSING_SUBSYSTEM_DEF(platformer)
 	on_logout(parent)
 	stop_presentation(parent)
 	empty_pouch(parent)
+	reset_pose(parent)
 	var/mob/living/carbon/player = parent
 	player.remove_movespeed_modifier(/datum/movespeed_modifier/platformer_weight)
 	player.remove_traits(list(TRAIT_NOSOFTCRIT, TRAIT_NOHARDCRIT, TRAIT_NOCRITOVERLAY, TRAIT_NOCRITDAMAGE), PLATFORMER_TRAIT_SOURCE)
@@ -131,7 +140,6 @@ PROCESSING_SUBSYSTEM_DEF(platformer)
 	reset_grab_buffer()
 	drop_platform = null
 	release_grips(player)
-	finish_jump(player)
 	unbind_client(player)
 
 /datum/component/platformer/proc/on_login(mob/living/carbon/player)
@@ -141,19 +149,7 @@ PROCESSING_SUBSYSTEM_DEF(platformer)
 /datum/component/platformer/process(seconds_per_tick)
 	var/mob/living/carbon/player = parent
 	if(!isturf(player.loc) || player.buckled || player.throwing)
-		set_hand_cursor(player, FALSE)
-		clear_markers(player.client)
-		reset_grab_buffer()
-		drop_platform = null
-		coyote_until = 0
-		release_grips(player)
-		ascent = 0
-		ascent_cooldown = 0
-		finish_jump(player)
-		charge_start = null
-		clear_jump_preview(player.client)
-		fall_time = 0
-		recovery_time = 0
+		halt(player)
 		update_camera(player)
 		return
 
@@ -166,25 +162,40 @@ PROCESSING_SUBSYSTEM_DEF(platformer)
 	if(QDELETED(src))
 		return
 	if(grips[1] || grips[2])
-		if(pull_requested)
-			pull_up(player)
+		follow_hands(player)
 	else
-		apply_gravity(player, seconds_per_tick)
+		simulate(player, seconds_per_tick)
 	if(QDELETED(src))
 		return
 	pull_requested = FALSE
 	if(player.loc != drop_platform)
 		drop_platform = null
-	refresh_cursor(player)
-	update_markers(player)
+	update_pose(player, seconds_per_tick)
 	update_jump_preview(player)
 	update_hand_overlays(player)
 	recover_health(player, seconds_per_tick)
+	if(world.time >= next_visuals)
+		next_visuals = world.time + PLATFORMER_STEP_DELAY
+		refresh_cursor(player)
+		update_markers(player)
 	update_camera(player)
+
+/// Something outside the platformer holds the player, such as a locker or a buckle.
+/datum/component/platformer/proc/halt(mob/living/carbon/player)
+	set_hand_cursor(player, FALSE)
+	clear_markers(player.client)
+	reset_grab_buffer()
+	drop_platform = null
+	coyote_until = 0
+	release_grips(player)
+	stop_flight()
+	charge_start = null
+	clear_jump_preview(player.client)
+	recovery_time = 0
 
 /datum/component/platformer/proc/recover_health(mob/living/carbon/player, seconds_per_tick)
 	var/on_ground = supported(player) && (HAS_TRAIT(player.loc, TRAIT_PLATFORMER_FLOOR) || HAS_TRAIT(player.loc, TRAIT_PLATFORMER_PLATFORM))
-	if(jumping || player.stat == DEAD || (!on_ground && !grips[1] && !grips[2]))
+	if(airborne || player.stat == DEAD || (!on_ground && !grips[1] && !grips[2]))
 		recovery_time = 0
 		return
 	recovery_time += seconds_per_tick

@@ -142,15 +142,7 @@
 	if((T.y+height) - 1 > world.maxy)
 		return
 
-	// Cache for sonic speed
-	var/list/to_rebuild = SSair.adjacent_rebuild
-	// iterate over turfs in the border and clear them from active atmos processing
-	for(var/turf/border_turf as anything in CORNER_BLOCK_OFFSET(T, width + 2, height + 2, -1, -1))
-		SSair.remove_from_active(border_turf)
-		to_rebuild -= border_turf
-		for(var/turf/sub_turf as anything in border_turf.atmos_adjacent_turfs)
-			sub_turf.atmos_adjacent_turfs?.Remove(border_turf)
-		border_turf.atmos_adjacent_turfs?.Cut()
+	clear_atmos_for_load(T, width, height)
 
 	// Accept cached maps, but don't save them automatically - we don't want
 	// ruins clogging up memory for the whole round.
@@ -188,6 +180,16 @@
 
 	log_game("[name] loaded at [T.x],[T.y],[T.z]")
 	return bounds
+
+/// Disconnect the footprint and its border before the map loader starts replacing turfs.
+/datum/map_template/proc/clear_atmos_for_load(turf/origin, load_width, load_height)
+	var/list/to_rebuild = SSair.adjacent_rebuild
+	for(var/turf/border_turf as anything in CORNER_BLOCK_OFFSET(origin, load_width + 2, load_height + 2, -1, -1))
+		SSair.remove_from_active(border_turf)
+		to_rebuild -= border_turf
+		for(var/turf/sub_turf as anything in border_turf.atmos_adjacent_turfs)
+			sub_turf.atmos_adjacent_turfs?.Remove(border_turf)
+		border_turf.atmos_adjacent_turfs?.Cut()
 
 /datum/map_template/proc/generate_ceiling(affected_turfs)
 	for (var/turf/turf in affected_turfs)

@@ -236,10 +236,8 @@
 
 /obj/structure/vertical_vent/Initialize(mapload)
 	. = ..()
-	for(var/datum/vertical_section/section as anything in GLOB.vertical_ladder?.sections)
-		if(ISINRANGE(x - section.base_x, 0, VERTICAL_SECTION_WIDTH - 1))
-			phase = (x - section.base_x) * 7
-			break
+	// Sections line up on the same columns everywhere, so every copy of a vent keeps the same rhythm.
+	phase = ((x - 1) % VERTICAL_SECTION_WIDTH) * 7
 	START_PROCESSING(SSfastprocess, src)
 
 /obj/structure/vertical_vent/Destroy(force)
@@ -255,7 +253,7 @@
 		return
 	icon_state = new_state
 	if(new_state == "vent_on")
-		playsound(src, 'sound/machines/steam_hiss.ogg', 25, TRUE, -3)
+		playsound(src, 'sound/machines/steam_hiss.ogg', 15, TRUE, -4)
 
 /obj/structure/vertical_vent/proc/scald(mob/living/carbon/player, seconds_per_tick)
 	player.adjust_fire_loss(10 * seconds_per_tick)
@@ -387,7 +385,7 @@
 
 /obj/item/vertical/piton/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
 	var/turf/spot = get_turf(interacting_with)
-	if(!istype(spot, /turf/open/indestructible/vertical_shaft) || HAS_TRAIT(spot, TRAIT_PLATFORMER_GRIP) || HAS_TRAIT(spot, TRAIT_PLATFORMER_LADDER) || (locate(/obj/structure/vertical_hold) in spot))
+	if(!isopenturf(spot) || !(spot.z in GLOB.vertical_ladder?.z_levels) || HAS_TRAIT(spot, TRAIT_PLATFORMER_GRIP) || HAS_TRAIT(spot, TRAIT_PLATFORMER_LADDER) || (locate(/obj/structure/vertical_hold) in spot))
 		user.balloon_alert(user, "no room here!")
 		return ITEM_INTERACT_BLOCKING
 	var/list/copies = GLOB.vertical_ladder?.copies_of(spot)

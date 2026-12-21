@@ -29,60 +29,67 @@ tile provides support.
 
 ## Controls
 
-- **A / D** move horizontally or lean into a swing while hanging.
-- **W / S** climb up or down while standing on a ladder. While hanging,
-  **W** pulls toward the hold or onto a reachable ledge above it. A hand
-  gripping the ladder follows the next rung on a pull-up. Ordinary movement
-  is locked until the character releases the hold or jumps. Ladder steps
-  and pull-ups are spaced at least 0.2 seconds apart. Ground movement also
-  has an additional slowdown while the mode is active.
-- **S** drops through a pass-through platform, including the entry tile.
-  Jumping up through one lets you land on it during descent.
+- **A / D** move on the ground, steer a little in the air, and swing the body
+  while hanging.
+- **W / S** climb up or down while standing on a ladder. While hanging, **W**
+  climbs onto a ledge above the hold when there is one. Ordinary movement is
+  locked while hanging, charging a jump or in the air.
+- **S** drops through a pass-through platform. Jumping up through one lets you
+  land on it on the way down.
 - **Left / right mouse button** controls the corresponding hand. Hold a button
   to keep reaching: the hand closes on the nearest reachable hold towards the
   cursor, so precise clicks are not needed. Let go of the button to release the
   hold. A press shorter than 0.3 seconds latches the hand instead, and another
-  short press opens it. A successful grab pulls the character onto the hold's
-  tile if collision allows it. Each grip occupies its own inventory hand slot.
+  short press on the same hold opens it. Pressing a holding hand's button over
+  another hold moves that hand there. Both hands may share a hold to rest.
+  The body follows the hand that closed last, one tile per 0.15 seconds, so
+  quick alternating grabs climb smoothly. A hand left out of reach lets go.
   A hand with an item in it uses that item. Shift, Ctrl and Alt clicks keep
   their ordinary actions.
 - **Tab** opens the climbing pouch: eight slots around the character. The mouse
   button picks the hand that takes or stores an item. A gripping hand is busy.
-- **Space** charges a jump. The arrow shows the launch direction and grows
-  and changes color as strength increases. Release for one tile, two after
-  0.2 seconds or three after 0.4 seconds.
-- Hold **A** or **D** while charging to aim diagonally. Add **S** to jump
-  horizontally. The launch keeps the direction shown when you release Space.
-  Midair grabs become available 0.25 seconds after launch or when you land.
-- **Coyote time** lets you release a jump up to 0.3 seconds after walking
-  off a platform or ladder, letting go or losing the last grip. Gravity
-  continues during this window. Jumping consumes the window.
+- **Space** charges a jump towards the cursor. A dotted arc shows the path the
+  jump will take, stops where it would hit something, and marks the landing
+  spot with a ring. It turns from white to orange as the charge grows, and the
+  body crouches. A tap jumps about one and a half tiles high, a full charge of
+  0.45 seconds about three and a half. Jumps from the ground always rise a
+  little. Jumps from a hold or a ladder may aim slightly downwards.
+- **Coyote time** lets you jump up to 0.15 seconds after walking off an edge or
+  letting go.
 
-## Stamina and falling
+## Physics
 
-The two inventory hand slots show grip icons when occupied by a hold.
-A grab requires a usable hand with at least 15 stamina. Items and disabled
-limbs block grabs. A hand already gripping can transfer to another hold.
-One hand drains 16 per second. Two hands
-drain 8 each. A free hand recovers 10 per second.
+Flight is simulated every server tick with a velocity. Rising uses a gravity of
+30 tiles per second squared, falling 48, and both are softer near the top of
+the arc. Falls reach 19 tiles per second. Corners keep whichever axis is free,
+ceilings stop the rise, and walls stop sideways movement. Afterimages trail fast
+movement and the wind starts howling near top speed.
 
-Nearby visible handholds show a hand marker to the platformer player, brighter
-when within reach. A gripping hand is drawn on its hold as part of the
-character's sprite, so everybody can see what is being held. It shifts from
-green toward red as stamina drops.
+Falls of more than 5 tiles hurt on landing, falls of 22 tiles or more kill, and
+falling for 44 tiles without landing kills in the air. A catch on a hold stops
+the fall without damage and turns the momentum into a swing.
 
-Airborne moves use a glide matched to their step interval. Powered jump
-steps take 0.2 seconds and the descent from a jump uses 0.15-second steps.
-The character appears closer to the camera during launch. Jumping and
-grabbing play different sounds. Jumps and falls leave short afterimages,
-and the character tumbles during a fall. Airborne movement preserves facing
-unless the player steers left or right. Continuous falls deal increasing
-damage after 0.6 seconds and become fatal at 3 seconds.
-Landing adds no impact damage.
-Standing on a floor or platform or hanging from a hold restores up to
-2 points per second from each of brute, burn, oxygen and toxin damage.
-Soft and hard critical states are disabled in this mode. Lethal damage
-can still kill the character.
+All tuning values are in `_defines.dm`.
+
+## Hands and stamina
+
+A grab requires a usable hand with at least 15 stamina. Items and disabled limbs
+block grabs. One hand drains 16 per second. Two hands drain 8 each. A free hand
+recovers 10 per second.
+
+Hands are white and turn red as they tire: the hand slots at the bottom of the
+screen, the grip items in them and the hands drawn on the holds. A gripping hand
+is drawn on its hold with an arm reaching from the shoulder, as part of the
+character's sprite, so everybody can see what is being held. Nearby visible
+holds show a small hand marker to the climber, brighter within reach.
+
+The body hangs below its hold and swings like a pendulum around the hands. A and
+D push the swing. Two hands hold it steadier. Jumps squash and stretch the
+body, and landings, grabs and climbing kick up dust.
+
+Standing on a floor or platform or hanging from a hold restores up to 2 points
+per second from each of brute, burn, oxygen and toxin damage. Soft and hard
+critical states are disabled in this mode. Lethal damage can still kill.
 Movement is flagged as flying for other systems. Platformer gravity controls
 movement on the map, normal z-level flight is blocked, and the floating
 animation is suppressed.
@@ -91,74 +98,99 @@ animation is suppressed.
 
 The HUD is reduced to the two hands. Health, mood, alerts, action buttons and
 clothing slots are hidden, and the clothing hotkeys are blocked. The previous
-HUD returns when the mode ends. The camera trails behind movement and catches
-up. A vignette, film grain and a color tint cover the view.
+HUD returns when the mode ends. The camera trails behind movement, dips on hard
+landings and catches up. A vignette, film grain and a color tint cover the view.
 
 `set_grade()` changes the tint. `set_danger()` takes 0 to 1 and controls the
 red glow from below and the camera tremor.
 
 ## Vertical shaft
 
-An endless climb on a single z-level. Use the **Vertical Shaft** admin verb
-(Admin.Fun). The first use builds the z-level. The verb then places entry
-hatches, sends players in and brings them back. Players can also leave through
-the exit hatch at the start. Held items are returned on leaving.
+An endless climb. Use the **Vertical Shaft** admin verb (Admin.Fun) to build it
+ahead of time, place an entry ladder, send players in and bring them back. The
+shaft is also built by the first climber if nobody built it before, which takes
+a while.
 
-### How it loops
+### Entry
 
-Section maps form a ring ordered by biome stage. A climber's `level` counts the
-sections they have passed and has no limit. The level modulo the ring length
-picks the physical section. Sections stand in random places on the z-level.
+`/obj/structure/vertical_entrance` is an ordinary looking ladder for the
+station. Clicking it plays a climb three tiles up, then the climber comes out in
+the start section. Its sprite is `modular_zubbers/icons/platformer/entrance.dmi`,
+state `ladder`, 32 by 96 pixels, standing on its tile. Held items are put away
+on entry and returned on leaving through the exit hatch or the admin verb.
 
-The outer 14 rows of both neighbors are loaded again around each section. When
-a climber steps into such a copied row, `relocate()` moves them to the original,
-carries their grips over and replays the step as a pixel animation. Both places
-look the same, so the move is invisible.
+### Layout
 
+- **Start:** `_maps/templates/vertical/ladder_start.dmm`, 17 by 32 tiles, always
+  first. Place `/obj/effect/landmark/vertical_start` where climbers appear.
+  The current file is a placeholder. Once a climber is past its upper edge, a
+  hatch closes below them and they cannot go back.
+- **Biomes:** each biome fills a z-level of its own with as many sections as
+  fit: 60 in a world of 255 by 255 tiles. Set `section_limit` on a biome to
+  use fewer. Maps are dealt from a shuffled deck, so the same map never comes
+  twice in a row. `opening_section` picks the map that opens the biome.
+- **Transitions:** if `<biome id>_transition.dmm` exists, it is the last section
+  of the biome and leads into the next one. Without it, the biome ends on an
+  ordinary section.
+- **The end:** the last biome loops forever. Its last section repeats its first
+  map, so the loop joins without a seam.
+
+A climber's `level` counts the sections passed since the start, which is level
+0. The outer 14 rows of both neighbors are loaded again around each section.
+When a climber steps into such a copied row, `relocate()` moves them to the
+original, carries their grips over and replays the step as a pixel animation.
+Both places look the same, so the move is invisible, including across z-levels.
 Anything that changes a tile at runtime has to change every tile returned by
 `copies_of()`.
 
 Climbers see and hear each other only on matching levels. A climber near the
 edge of a section also gets an echo in the copied rows of the next one, so
-players on both sides of an edge see each other. Clicking an echo does nothing.
+players on both sides of an edge see each other.
 
-### The Sweeper
+Every 50 metres a big height notice appears on screen. The dispatcher speaks
+at most once every three to five minutes, except for the greeting, biome
+arrivals, the monster and deaths. Ambience plays at volume 15.
 
-A maintenance rig wakes up 24 rows below a climber who has reached 40 m. It
-speeds up with each section and hurries when left far behind. Each climber has
-their own and sees only that one. Contact is lethal. Dead climbers start again
-at the bottom after six seconds. Tuning values are in `vertical/_defines.dm`.
+### The monster
+
+It wakes 26 rows below a climber who enters a biome of stage 3 or above, climbs
+after them, speeds up with each section and hurries when left far behind. Each
+climber has their own and sees only that one. Contact is lethal. Dead climbers
+start again at the start after six seconds.
+
+The sprite and sounds are placeholders. Replace `icon`, `icon_state`,
+`sprite_offset_x`, `sprite_offset_y`, `wake_sound`, `near_sounds` and
+`catch_sound` on `/datum/vertical_monster` in `vertical/monster.dm`. The current
+sprite is 96 by 96 pixels and hangs below the monster's height. Tuning values
+are in `vertical/_defines.dm`.
 
 ### Adding content
 
 - **Section:** draw a 17 by 32 map, save it as
   `_maps/templates/vertical/<biome id>_<number>.dmm` and raise `section_count`
-  of the biome. Keep a ladder in column 9 on the first and last three rows,
-  because every section has to connect to every other one. Keep the two outer
-  columns on each side as walls. Use a light range of 4 at most.
+  of the biome. Keep the outer column on each side a wall, and leave a way up
+  through the top rows and the bottom rows, because sections follow each other
+  in random order. Use a light range of 4 at most.
 - **Biome:** add a `/datum/vertical_biome` subtype with its own `stage`.
 - **Dispatcher line:** add it to `lines` in `vertical/dispatcher.dm`. Only words
   from `GLOB.vox_sounds` can be spoken. The unit test names any missing word.
 
-The ring uses as many sections as the world has room for, shared evenly between
-the biomes. A world of 255 by 255 tiles has room for all 16. A smaller world
-gets a random selection, and at least three have to fit.
-
 ## Source layout
 
 - `platformer.dm` handles component lifetime, signals and processing.
-- `movement.dm` handles movement, relocation, ladder transitions, jumping and
-  gravity.
-- `grips.dm` handles targeting, stamina, facing and swing animation.
-- `input.dm` handles held mouse buttons and the Tab key.
+- `movement.dm` handles flight, landing, jumping, relocation and climbing after
+  the hands.
+- `grips.dm` handles grabbing, stamina and facing.
+- `pose.dm` handles the swing, squash and stretch.
+- `input.dm` handles the mouse, the cursor position and the Tab key.
 - `camera.dm` handles camera lag and tremor.
-- `hud.dm` handles the reduced HUD and screen effects.
+- `hud.dm` handles the reduced HUD, the hand slots and screen effects.
 - `inventory.dm` handles the climbing pouch.
 - `cursor.dm` handles cursor feedback.
-- `jump_visuals.dm` handles the charge arrow and launch scaling.
+- `jump_visuals.dm` handles the jump arc, dust and other effects.
 - `markers.dm` handles handhold markers and the visible gripping hands.
 - `elements.dm`, `mapping_helpers.dm` and `_defines.dm` contain map elements,
   helper presets and shared constants.
 - `vertical/` contains the shaft: `ladder.dm` builds it, `climber.dm` tracks a
-  player, `sweeper.dm`, `dispatcher.dm`, `biomes.dm`, `structures.dm` and
-  `admin.dm` cover the rest.
+  player, `entrance.dm` is the way in, `monster.dm`, `dispatcher.dm`,
+  `biomes.dm`, `structures.dm` and `admin.dm` cover the rest.

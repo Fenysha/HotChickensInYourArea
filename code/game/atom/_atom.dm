@@ -861,6 +861,10 @@
 
 /atom/MouseEntered(location, control, params)
 	SSmouse_entered.hovers[usr.client] = src
+	// Platformer jumps aim at the cursor, which has to be tracked between clicks.
+	if(HAS_TRAIT(usr, TRAIT_PLATFORMER_ACTIVE))
+		var/datum/component/platformer/platformer = usr.GetComponent(/datum/component/platformer)
+		platformer?.note_cursor(params)
 
 /atom/MouseExited(location, control, params)
 	if(!HAS_TRAIT(usr, TRAIT_PLATFORMER_ACTIVE))
@@ -871,7 +875,7 @@
 	if(SSmouse_entered.hovers[user] == src)
 		SSmouse_entered.hovers[user] = null
 	var/datum/component/platformer/platformer = usr.GetComponent(/datum/component/platformer)
-	if(platformer.hover_ref?.resolve() == src)
+	if(platformer?.hover_ref?.resolve() == src)
 		platformer.on_hover(usr, null)
 
 /// Fired whenever this atom is the most recent to be hovered over in the tick.

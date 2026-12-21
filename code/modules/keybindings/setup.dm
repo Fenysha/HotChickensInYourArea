@@ -39,7 +39,8 @@
 /client/proc/reset_held_keys()
 	if(HAS_TRAIT(mob, TRAIT_PLATFORMER_ACTIVE))
 		var/datum/component/platformer/platformer = mob.GetComponent(/datum/component/platformer)
-		platformer.charge_start = null
+		if(platformer)
+			platformer.charge_start = null
 
 	for(var/key in keys_held)
 		keyUp(key)

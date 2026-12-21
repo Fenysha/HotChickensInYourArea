@@ -46,6 +46,8 @@
 
 /turf/open/floor/circuit/on_change_area(area/old_area, area/new_area)
 	. = ..()
+	if(!(flags_1 & INITIALIZED_1))
+		return // Initialize will subscribe to the final area.
 	UnregisterSignal(old_area, COMSIG_AREA_POWER_CHANGE)
 	RegisterSignal(new_area, COMSIG_AREA_POWER_CHANGE, PROC_REF(handle_powerchange))
 	if(on)

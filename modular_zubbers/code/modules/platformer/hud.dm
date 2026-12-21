@@ -19,6 +19,8 @@
 /datum/component/platformer
 	/// HUD style to restore when the mode ends.
 	var/previous_hud_version
+	/// Hand slots drawn as the climber's own hands. Slot = list(original icon, original icon_state)
+	var/list/restyled_slots = list()
 	/// Clothing cannot be changed while climbing, including through hotkeys.
 	var/static/list/blocked_keybinds = list(
 		COMSIG_KB_HUMAN_QUICKEQUIP_DOWN,
@@ -44,6 +46,7 @@
 
 /// Runs after the HUD signal has been unregistered, so the normal HUD stays.
 /datum/component/platformer/proc/stop_presentation(mob/living/carbon/player)
+	restore_hand_slots()
 	close_pouch(player)
 	clear_hand_overlays(player)
 	reset_camera(player)
@@ -82,3 +85,32 @@
 	var/new_alpha = round(amount * 230, 10)
 	if(glow && glow.alpha != new_alpha)
 		animate(glow, alpha = new_alpha, time = 0.3 SECONDS)
+
+/// The hand slots show white hands that redden as they tire.
+/datum/component/platformer/proc/update_hand_slots(mob/living/carbon/player)
+	var/datum/hud/hud = player.hud_used
+	if(!hud)
+		return
+	for(var/hand in 1 to 2)
+		var/atom/movable/screen/inventory/hand/slot = hud.screen_objects[HUD_KEY_HAND_SLOT(hand)]
+		if(QDELETED(slot))
+			continue
+		if(!restyled_slots[slot])
+			restyled_slots[slot] = list(slot.icon, slot.icon_state)
+			slot.icon = PLATFORMER_EFFECTS_ICON
+			slot.icon_state = hand == 1 ? "hand_l" : "hand_r"
+			slot.update_appearance()
+		var/tint = stamina_color(hand)
+		if(slot.color != tint)
+			slot.color = tint
+
+/datum/component/platformer/proc/restore_hand_slots()
+	for(var/atom/movable/screen/inventory/hand/slot as anything in restyled_slots)
+		if(QDELETED(slot))
+			continue
+		var/list/original = restyled_slots[slot]
+		slot.icon = original[1]
+		slot.icon_state = original[2]
+		slot.color = null
+		slot.update_appearance()
+	restyled_slots.Cut()

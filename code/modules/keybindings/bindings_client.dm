@@ -35,7 +35,7 @@ GAME_VERB_NATIVE_INSTANT(/client, keyDown, "keyDown", null, _key as text, mousep
 		qdel(src)
 		return
 
-	if(platformer_jump_input(_key, TRUE))
+	if(platformer_jump_input(_key, TRUE, mousepos_x, mousepos_y, sizex, sizey))
 		return
 
 	//Focus Chat failsafe. Overrides movement checks to prevent WASD.
@@ -85,7 +85,7 @@ GAME_VERB_NATIVE_INSTANT(/client, keyDown, "keyDown", null, _key as text, mousep
 
 GAME_VERB_NATIVE_INSTANT(/client, keyUp, "keyUp", null, _key as text, mousepos_x as num, mousepos_y as num, sizex as num, sizey as num)
 
-	if(platformer_jump_input(_key, FALSE))
+	if(platformer_jump_input(_key, FALSE, mousepos_x, mousepos_y, sizex, sizey))
 		return
 
 	var/key_combo = key_combos_held[_key]

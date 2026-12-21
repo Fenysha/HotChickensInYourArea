@@ -1,8 +1,8 @@
 /obj/item/offhand/platformer_grip
 	name = "climbing grip"
 	desc = "This hand is holding onto a surface."
-	icon = 'icons/ui/inventory/hand_r.png'
-	icon_state = ""
+	icon = PLATFORMER_EFFECTS_ICON
+	icon_state = "grip_r"
 	item_flags = ABSTRACT | DROPDEL
 
 /datum/component/platformer/proc/hand_available(mob/living/carbon/player, hand, obj/item/expected_item)
@@ -63,8 +63,9 @@
 		return
 	var/hand = is_right ? 2 : 1
 	// The press that led to this click has already been handled.
-	if(press_consumed[hand])
+	if(press_consumed[hand] || world.time <= consumed_until[hand])
 		press_consumed[hand] = FALSE
+		consumed_until[hand] = 0
 		return COMSIG_MOB_CANCEL_CLICKON
 	if(world.time < grab_locked_until)
 		if(find_hold(player, target, TRUE))
@@ -105,39 +106,29 @@
 	update_markers(player)
 	return COMSIG_MOB_CANCEL_CLICKON
 
+/// Closes a hand on a hold within reach. The body catches up on its own, see follow_hands().
 /datum/component/platformer/proc/grab_hold(mob/living/carbon/player, atom/hold, hand)
 	pending_grabs[hand] = null
 	if(!grip_items[hand])
 		var/obj/item/offhand/platformer_grip/hand_item = new(player)
-		hand_item.icon = hand == 1 ? 'icons/ui/inventory/hand_l.png' : 'icons/ui/inventory/hand_r.png'
+		hand_item.icon_state = hand == 1 ? "grip_l" : "grip_r"
 		hand_item.wielded = TRUE
 		if(!player.put_in_hand(hand_item, hand))
 			qdel(hand_item)
 			return
 		grip_items[hand] = hand_item
+	var/was_hanging = grips[1] || grips[2]
 	grips[hand] = hold
-	finish_jump(player)
-	fall_time = 0
+	lead_hand = hand
+	if(airborne)
+		// Momentum turns into a swing.
+		kick_swing(-vel_x * 9 + (vel_y < -6 ? pick(-1, 1) * 25 : 0))
+		stop_flight()
 	coyote_until = 0
-	swing_phase = 0
-	set_swing(player, 0)
-	var/turf/hold_tile = get_turf(hold)
-	grip_direction = get_dir(player, hold_tile)
-	if(!grip_direction)
-		grip_direction = NORTH
-	else
-		physics_step(player, grip_direction, PLATFORMER_CLIMB_DELAY)
-	if(QDELETED(src))
-		return
-	// The step may have moved the player and their grips into a copy of this area.
-	hold = grips[hand]
-	if(!reachable(player, hold))
-		clear_grip(hand)
-		if(!grips[1] && !grips[2])
-			lose_grip(player)
-		return
+	if(!was_hanging)
+		next_climb = world.time
 	face_hold(player, hold)
-	playsound(player, 'sound/items/intents/Grab.ogg', 40, TRUE)
+	grip_effects(player, hold, hand)
 	SEND_SIGNAL(hold, COMSIG_PLATFORMER_HOLD_GRABBED, player)
 
 /datum/component/platformer/proc/try_buffered_grabs(mob/living/carbon/player)
@@ -147,7 +138,7 @@
 		var/datum/weakref/request = pending_grabs[hand]
 		if(!request)
 			continue
-		if(world.time >= grab_deadlines[hand] || stamina[hand] < PLATFORMER_MIN_GRIP || !hand_available(player, hand))
+		if(world.time >= grab_deadlines[hand] || stamina[hand] < PLATFORMER_MIN_GRIP || !hand_available(player, hand, grip_items[hand]))
 			pending_grabs[hand] = null
 			continue
 		var/atom/hold = find_hold(player, request.resolve())
@@ -160,47 +151,29 @@
 	pending_grabs[1] = null
 	pending_grabs[2] = null
 
-/// Ladders occupy the character's own tile, with their rungs against the background.
+/// Climbers face the wall, unless the hold is straight to one side.
 /datum/component/platformer/proc/face_hold(mob/living/carbon/player, atom/hold)
-	var/direction = get_dir(player, hold)
-	if(HAS_TRAIT(hold, TRAIT_PLATFORMER_LADDER) && !direction)
-		direction = NORTH
-	if(direction)
-		grip_direction = direction
-	player.setDir(grip_direction)
-	set_grip_offset(player, (grip_direction & EAST ? 5 : 0) - (grip_direction & WEST ? 5 : 0), (grip_direction & NORTH ? 5 : 0) - (grip_direction & SOUTH ? 5 : 0))
-
-/datum/component/platformer/proc/set_grip_offset(mob/living/carbon/player, x_offset, y_offset)
-	if(x_offset != grip_offset_x)
-		player.pixel_x += x_offset - grip_offset_x
-		grip_offset_x = x_offset
-	if(y_offset != grip_offset_y)
-		player.pixel_y += y_offset - grip_offset_y
-		grip_offset_y = y_offset
+	var/turf/hold_tile = get_turf(hold)
+	if(!hold_tile)
+		return
+	if(hold_tile.y == player.y && hold_tile.x != player.x)
+		player.setDir(hold_tile.x > player.x ? EAST : WEST)
+	else
+		player.setDir(NORTH)
 
 /datum/component/platformer/proc/lose_grip(mob/living/carbon/player)
 	release_grips(player)
 	if(!supported(player))
 		coyote_until = world.time + PLATFORMER_COYOTE_TIME
 
-/datum/component/platformer/proc/set_swing(mob/living/carbon/player, angle)
-	if(angle == swing_angle)
-		return
-	// Apply only the change in angle to preserve existing scaling and rotation.
-	var/matrix/pose = matrix(player.transform)
-	pose.Turn(angle - swing_angle)
-	animate(player, transform = pose, time = PLATFORMER_STEP_DELAY, flags = ANIMATION_PARALLEL)
-	swing_angle = angle
-
 /datum/component/platformer/proc/release_grips(mob/living/carbon/player)
 	clear_grip(1)
 	clear_grip(2)
-	set_grip_offset(player, 0, 0)
-	swing_phase = 0
-	set_swing(player, 0)
 
 /datum/component/platformer/proc/clear_grip(hand)
 	grips[hand] = null
+	if(lead_hand == hand)
+		lead_hand = grips[3 - hand] ? 3 - hand : null
 	var/obj/item/hand_item = grip_items[hand]
 	grip_items[hand] = null
 	qdel(hand_item)
@@ -214,13 +187,13 @@
 			stamina[hand] = max(0, stamina[hand] - (shared_load ? 8 : 16) * stamina_drain * seconds_per_tick)
 			if(!stamina[hand])
 				clear_grip(hand)
+				player.playsound_local(null, 'sound/effects/rustle/rustle2.ogg', 40, TRUE)
 		else
 			stamina[hand] = min(100, stamina[hand] + 10 * seconds_per_tick)
 	if(!grips[1] && !grips[2])
 		if(was_hanging)
 			lose_grip(player)
 		return
-	face_hold(player, grips[1] ? grips[1] : grips[2])
-	var/input = player.client?.intended_direction
-	swing_phase = (swing_phase + 225 * seconds_per_tick) % 360
-	set_swing(player, sin(swing_phase) * 7 + ((input & EAST) ? 12 : 0) - ((input & WEST) ? 12 : 0))
+	if(!lead_hand || !grips[lead_hand])
+		lead_hand = grips[1] ? 1 : 2
+	face_hold(player, grips[lead_hand])
