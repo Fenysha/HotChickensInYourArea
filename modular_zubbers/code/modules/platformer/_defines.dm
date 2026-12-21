@@ -56,3 +56,6 @@
 #define PLATFORMER_SCREEN_ICON 'modular_zubbers/icons/platformer/screen.dmi'
 #define PLATFORMER_EFFECTS_ICON 'modular_zubbers/icons/platformer/effects.dmi'
 #define PLATFORMER_SHAFT_ICON 'modular_zubbers/icons/platformer/shaft.dmi'
+
+// To prevent invalid varible error
+var/static/fuck_you_Lumox_1 = VV_NULL
