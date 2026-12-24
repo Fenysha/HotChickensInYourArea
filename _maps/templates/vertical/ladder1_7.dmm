@@ -8,6 +8,7 @@
 /obj/machinery/power/emitter/ctf{
 	dir = 4
 	},
+/obj/structure/cable,
 /turf/open/floor/iron/dark/smooth_large,
 /area/vertical_shaft)
 "c" = (
@@ -74,6 +75,13 @@
 /obj/structure/vertical_lamp/riser,
 /turf/open/floor/circuit/off,
 /area/vertical_shaft)
+"l" = (
+/obj/machinery/power/rtg/advanced{
+	power_gen = 50000
+	},
+/obj/structure/cable,
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
 "m" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/junction{
 	dir = 2;
@@ -84,6 +92,10 @@
 	},
 /obj/structure/marker_beacon/burgundy,
 /turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"n" = (
+/obj/structure/cable,
+/turf/closed/wall,
 /area/vertical_shaft)
 "o" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple{
@@ -386,6 +398,13 @@
 /obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
 /turf/closed/wall,
 /area/vertical_shaft)
+"Y" = (
+/obj/structure/cable,
+/turf/closed/indestructible/hotelwall{
+	color = "#000000";
+	name = "darkness"
+	},
+/area/vertical_shaft)
 "Z" = (
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple{
 	dir = 10;
@@ -400,7 +419,7 @@
 (1,1,1) = {"
 E
 E
-E
+l
 E
 E
 E
@@ -434,7 +453,7 @@ E
 (2,1,1) = {"
 E
 E
-E
+Y
 E
 E
 E
@@ -468,7 +487,7 @@ E
 (3,1,1) = {"
 E
 E
-E
+Y
 E
 E
 E
@@ -502,7 +521,7 @@ E
 (4,1,1) = {"
 E
 L
-L
+n
 L
 E
 E

@@ -1,0 +1,830 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/obj/structure/decorative{
+	icon_state = "ladder11";
+	name = "ladder";
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/catwalk_floor/iron_smooth{
+	desc = null;
+	base_icon_state = "stairs-old";
+	icon_state = "stairs-old";
+	icon = 'modular_zubbers/icons/turf/floors/floors.dmi';
+	name = "ladder"
+	},
+/area/vertical_shaft)
+"c" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,30";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"d" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,31";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"e" = (
+/turf/open/floor/iron/shuttle/exploration/blanktile,
+/area/vertical_shaft)
+"h" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "14,13";
+	color = "#666666";
+	dir = 8
+	},
+/area/vertical_shaft)
+"i" = (
+/obj/structure/decorative{
+	icon_state = "corner";
+	name = "slope";
+	icon = 'icons/turf/shuttleold.dmi';
+	dir = 8;
+	color = "#666666";
+	desc = "You can't stand on this."
+	},
+/obj/effect/step_trigger/thrower{
+	direction = 8;
+	tiles = 1
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"k" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "14,13";
+	color = "#666666";
+	dir = 4
+	},
+/area/vertical_shaft)
+"n" = (
+/obj/structure/vertical_lamp/riser,
+/turf/open/floor/circuit/off,
+/area/vertical_shaft)
+"p" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,30";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"q" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 4
+	},
+/area/vertical_shaft)
+"r" = (
+/obj/structure/decorative{
+	icon_state = "corner";
+	name = "slope";
+	icon = 'icons/turf/shuttleold.dmi';
+	dir = 4;
+	color = "#666666";
+	desc = "You can't stand on this."
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"s" = (
+/obj/structure/decorative{
+	icon_state = "corner";
+	name = "slope";
+	icon = 'icons/turf/shuttleold.dmi';
+	dir = 1;
+	color = "#666666";
+	desc = "You can't stand on this."
+	},
+/turf/open/floor/iron/shuttle/exploration/corner,
+/area/vertical_shaft)
+"t" = (
+/turf/closed/indestructible/rock,
+/area/vertical_shaft)
+"u" = (
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 1
+	},
+/area/vertical_shaft)
+"v" = (
+/turf/open/floor/iron/shuttle/exploration/corner,
+/area/vertical_shaft)
+"w" = (
+/obj/structure/decorative{
+	icon_state = "corner";
+	name = "slope";
+	icon = 'icons/turf/shuttleold.dmi';
+	dir = 2;
+	color = "#666666";
+	desc = "You can't stand on this."
+	},
+/obj/effect/step_trigger/thrower{
+	direction = 4;
+	tiles = 1
+	},
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 4
+	},
+/area/vertical_shaft)
+"y" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 1
+	},
+/area/vertical_shaft)
+"z" = (
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 2
+	},
+/area/vertical_shaft)
+"C" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "14,13";
+	color = "#666666";
+	dir = 4
+	},
+/area/vertical_shaft)
+"E" = (
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 1
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"H" = (
+/obj/structure/decorative{
+	icon_state = "corner";
+	name = "slope";
+	icon = 'icons/turf/shuttleold.dmi';
+	dir = 8;
+	color = "#666666";
+	desc = "You can't stand on this."
+	},
+/obj/effect/step_trigger/thrower{
+	direction = 8;
+	tiles = 1
+	},
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 1
+	},
+/area/vertical_shaft)
+"I" = (
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 4
+	},
+/area/vertical_shaft)
+"J" = (
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"L" = (
+/obj/structure/girder/reinforced,
+/turf/open/floor/plating/reinforced,
+/area/vertical_shaft)
+"N" = (
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
+/area/vertical_shaft)
+"P" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 8
+	},
+/area/vertical_shaft)
+"R" = (
+/obj/structure/decorative{
+	icon_state = "corner";
+	name = "slope";
+	icon = 'icons/turf/shuttleold.dmi';
+	dir = 2;
+	color = "#666666";
+	desc = "You can't stand on this."
+	},
+/obj/effect/step_trigger/thrower{
+	direction = 4;
+	tiles = 1
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"S" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "14,13";
+	color = "#666666";
+	dir = 8
+	},
+/area/vertical_shaft)
+"V" = (
+/obj/structure/decorative{
+	icon_state = "corner";
+	name = "slope";
+	icon = 'icons/turf/shuttleold.dmi';
+	dir = 4;
+	color = "#666666";
+	desc = "You can't stand on this."
+	},
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 8
+	},
+/area/vertical_shaft)
+"W" = (
+/obj/structure/decorative{
+	icon_state = "corner";
+	name = "slope";
+	icon = 'icons/turf/shuttleold.dmi';
+	dir = 1;
+	color = "#666666";
+	desc = "You can't stand on this."
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"Y" = (
+/turf/closed/indestructible/hotelwall{
+	color = "#000000";
+	name = "darkness"
+	},
+/area/vertical_shaft)
+"Z" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,31";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+
+(1,1,1) = {"
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+"}
+(2,1,1) = {"
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+t
+t
+t
+d
+d
+d
+d
+d
+d
+d
+d
+d
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+"}
+(3,1,1) = {"
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+d
+S
+L
+C
+W
+v
+I
+q
+n
+v
+I
+q
+R
+Z
+d
+d
+d
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+"}
+(4,1,1) = {"
+Y
+t
+t
+t
+t
+d
+d
+d
+W
+v
+I
+q
+J
+P
+N
+y
+E
+P
+N
+y
+J
+v
+I
+q
+R
+Z
+d
+d
+Y
+t
+t
+t
+"}
+(5,1,1) = {"
+d
+S
+L
+L
+C
+s
+I
+q
+J
+P
+N
+y
+a
+a
+a
+a
+a
+a
+a
+a
+a
+P
+N
+y
+J
+v
+I
+w
+Z
+S
+L
+C
+"}
+(6,1,1) = {"
+n
+J
+J
+J
+J
+P
+N
+y
+a
+a
+a
+a
+J
+v
+I
+q
+E
+v
+I
+q
+J
+a
+a
+a
+a
+P
+N
+y
+J
+J
+J
+J
+"}
+(7,1,1) = {"
+E
+v
+I
+q
+J
+a
+a
+a
+J
+v
+I
+q
+J
+P
+N
+y
+n
+P
+N
+y
+J
+v
+I
+q
+J
+a
+a
+a
+J
+v
+I
+q
+"}
+(8,1,1) = {"
+E
+P
+N
+y
+a
+v
+I
+q
+J
+P
+N
+H
+c
+c
+c
+c
+c
+c
+c
+c
+c
+V
+N
+y
+J
+v
+I
+q
+a
+P
+N
+y
+"}
+(9,1,1) = {"
+a
+a
+a
+a
+J
+z
+e
+u
+J
+k
+c
+c
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+d
+d
+S
+J
+z
+e
+u
+J
+a
+a
+a
+"}
+(10,1,1) = {"
+E
+v
+I
+q
+a
+P
+N
+y
+J
+v
+I
+w
+d
+d
+d
+d
+d
+d
+d
+d
+d
+s
+I
+q
+J
+P
+N
+y
+a
+v
+I
+q
+"}
+(11,1,1) = {"
+E
+P
+N
+y
+J
+a
+a
+a
+J
+P
+N
+y
+J
+v
+I
+q
+n
+v
+I
+q
+J
+P
+N
+y
+J
+a
+a
+a
+J
+P
+N
+y
+"}
+(12,1,1) = {"
+n
+J
+J
+J
+J
+v
+I
+q
+a
+a
+a
+a
+J
+P
+N
+y
+E
+P
+N
+y
+J
+a
+a
+a
+a
+v
+I
+q
+J
+J
+J
+J
+"}
+(13,1,1) = {"
+c
+S
+L
+L
+C
+V
+N
+y
+J
+v
+I
+q
+a
+a
+a
+a
+a
+a
+a
+a
+a
+v
+I
+q
+J
+P
+N
+H
+h
+L
+C
+c
+"}
+(14,1,1) = {"
+Y
+t
+t
+t
+t
+c
+c
+c
+r
+P
+N
+y
+J
+v
+I
+q
+E
+v
+I
+q
+J
+P
+N
+y
+i
+p
+c
+c
+t
+t
+t
+Y
+"}
+(15,1,1) = {"
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+c
+c
+c
+c
+r
+P
+N
+y
+n
+P
+N
+y
+i
+h
+L
+C
+c
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+"}
+(16,1,1) = {"
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+c
+c
+c
+c
+c
+c
+c
+c
+c
+t
+t
+t
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+"}
+(17,1,1) = {"
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+Y
+"}

@@ -1,0 +1,677 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/closed/indestructible/hotelwall{
+	color = "#000000";
+	name = "darkness"
+	},
+/area/vertical_shaft)
+"c" = (
+/obj/structure/decorative{
+	icon_state = "ladder11";
+	name = "ladder";
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/catwalk_floor/iron_smooth{
+	desc = null;
+	base_icon_state = "stairs-old";
+	icon_state = "stairs-old";
+	icon = 'modular_zubbers/icons/turf/floors/floors.dmi';
+	name = "ladder"
+	},
+/area/vertical_shaft)
+"e" = (
+/turf/closed/indestructible/rock,
+/area/vertical_shaft)
+"h" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 1
+	},
+/area/vertical_shaft)
+"i" = (
+/turf/open/floor/iron/shuttle/exploration/corner,
+/area/vertical_shaft)
+"k" = (
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 4
+	},
+/area/vertical_shaft)
+"q" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "14,13";
+	color = "#666666";
+	dir = 4
+	},
+/area/vertical_shaft)
+"w" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,30";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"x" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 8
+	},
+/area/vertical_shaft)
+"A" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 4
+	},
+/area/vertical_shaft)
+"B" = (
+/obj/structure/girder/reinforced,
+/turf/open/floor/plating/reinforced,
+/area/vertical_shaft)
+"H" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "14,13";
+	color = "#666666";
+	dir = 8
+	},
+/area/vertical_shaft)
+"I" = (
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
+/area/vertical_shaft)
+"N" = (
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 1
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"T" = (
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"V" = (
+/obj/structure/vertical_lamp/riser,
+/turf/open/floor/circuit/off,
+/area/vertical_shaft)
+"W" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,31";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+
+(1,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(2,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(3,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(4,1,1) = {"
+e
+e
+e
+e
+a
+a
+e
+e
+e
+a
+a
+e
+e
+e
+a
+a
+a
+a
+a
+a
+a
+a
+e
+e
+e
+e
+a
+a
+a
+e
+e
+e
+"}
+(5,1,1) = {"
+H
+B
+B
+q
+W
+W
+H
+B
+q
+W
+W
+H
+B
+q
+W
+W
+W
+W
+W
+W
+W
+W
+H
+B
+B
+q
+W
+W
+W
+H
+B
+q
+"}
+(6,1,1) = {"
+V
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+V
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+"}
+(7,1,1) = {"
+N
+i
+k
+A
+T
+i
+k
+A
+T
+i
+k
+A
+T
+i
+k
+A
+N
+i
+k
+A
+T
+i
+k
+A
+T
+i
+k
+A
+T
+i
+k
+A
+"}
+(8,1,1) = {"
+N
+x
+I
+h
+T
+x
+I
+h
+T
+x
+I
+h
+T
+x
+I
+h
+N
+x
+I
+h
+T
+x
+I
+h
+T
+x
+I
+h
+T
+x
+I
+h
+"}
+(9,1,1) = {"
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+c
+"}
+(10,1,1) = {"
+N
+i
+k
+A
+T
+i
+k
+A
+T
+i
+k
+A
+T
+i
+k
+A
+N
+i
+k
+A
+T
+i
+k
+A
+T
+i
+k
+A
+T
+i
+k
+A
+"}
+(11,1,1) = {"
+N
+x
+I
+h
+T
+x
+I
+h
+T
+x
+I
+h
+T
+x
+I
+h
+N
+x
+I
+h
+T
+x
+I
+h
+T
+x
+I
+h
+T
+x
+I
+h
+"}
+(12,1,1) = {"
+V
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+V
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+T
+"}
+(13,1,1) = {"
+w
+w
+H
+B
+B
+q
+w
+w
+w
+w
+w
+H
+B
+q
+w
+w
+w
+H
+B
+B
+q
+w
+w
+H
+B
+B
+B
+q
+w
+w
+w
+w
+"}
+(14,1,1) = {"
+a
+a
+e
+e
+e
+e
+a
+a
+a
+a
+a
+e
+e
+e
+a
+a
+a
+e
+e
+e
+e
+a
+a
+e
+e
+e
+e
+e
+a
+a
+a
+a
+"}
+(15,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(16,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(17,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}

@@ -65,35 +65,41 @@
 	else if(closing)
 		. += closing
 
-/datum/vertical_biome/riser
-	name = "ladder1 Riser"
+/datum/vertical_biome/ladder1
+	name = "LADDER"
 	id = "ladder1"
 	stage = 1
 	opening_section = 1
+	section_count = 9
 	grade = "#eadfca"
 	ambience = 'sound/ambience/maintenance/source_corridor2.ogg'
-	arrival_line = "you have reached maintenance level one. yes. one"
+	arrival_line = "Ladder"
 
-/datum/vertical_biome/coolant
-	name = "Coolant Main"
-	id = "coolant"
+/datum/vertical_biome/interlude1
+	name = "Break Room"
+	id = "interlude1"
+	section_count = 1
+	section_limit = 1
 	stage = 2
-	grade = "#c4dcf0"
-	ambience = 'sound/ambience/engineering/ambiatmos.ogg'
-	arrival_line = "you have reached the coolant section. surface is cold"
+	opening_section = 1
+	grade = "#eadfca"
+	ambience = 'sound/ambience/maintenance/source_corridor2.ogg'
 
-/datum/vertical_biome/garden
-	name = "Overgrown Trunk"
-	id = "garden"
+/datum/vertical_biome/ladder2
+	name = "LAAADDEEEERRRR"
+	id = "ladder2"
 	stage = 3
-	grade = "#cfe6bc"
-	ambience = 'sound/ambience/ruin/ambiruin2.ogg'
-	arrival_line = "you have reached hydroponics. the plant life is not hostile"
+	section_count = 4
+	grade = "#c4dcf0"
+	ambience = 'sound/ambience/maintenance/source_corridor2.ogg'
+	arrival_line = "L A A D D D E E R R R"
 
-/datum/vertical_biome/flue
-	name = "Reactor Flue"
-	id = "flue"
+/*
+/datum/vertical_biome/ladder3
+	name = "LLLAAA??DE????EEDEEERRRRR"
+	id = "ladder3"
 	stage = 4
-	grade = "#f2c3a6"
-	ambience = 'sound/ambience/lavaland/magma.ogg'
-	arrival_line = "danger. you have reached the reactor vent. heat is extreme"
+	grade = "#cfe6bc"
+	ambience = 'sound/ambience/maintenance/source_corridor2.ogg'
+	arrival_line = "L L L A A A D E E E E D E E R R R R"
+*/
