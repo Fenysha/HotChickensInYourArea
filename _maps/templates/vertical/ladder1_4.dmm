@@ -291,12 +291,10 @@
 /obj/structure/lattice/catwalk/mining{
 	mouse_opacity = 0
 	},
-/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
-	target_type = /turf
-	},
 /obj/structure/railing{
 	mouse_opacity = 0
 	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_platform/grippable,
 /turf/open/floor/black{
 	name = "void"
 	},

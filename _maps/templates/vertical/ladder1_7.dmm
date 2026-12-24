@@ -1,0 +1,977 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 4
+	},
+/area/vertical_shaft)
+"b" = (
+/obj/machinery/power/emitter/ctf{
+	dir = 4
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/vertical_shaft)
+"c" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 1
+	},
+/area/vertical_shaft)
+"d" = (
+/turf/closed/wall/mineral/abductor,
+/area/vertical_shaft)
+"e" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/obj/machinery/atmospherics/pipe/heat_exchanging/manifold{
+	mouse_opacity = 0;
+	dir = 4
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"f" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 2;
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 4
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"g" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,30";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"h" = (
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 1
+	},
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 8
+	},
+/area/vertical_shaft)
+"i" = (
+/obj/structure/steam_vent{
+	color = "#666666"
+	},
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,31";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"j" = (
+/obj/structure/vertical_hold/riser,
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
+/area/vertical_shaft)
+"k" = (
+/obj/structure/vertical_lamp/riser,
+/turf/open/floor/circuit/off,
+/area/vertical_shaft)
+"m" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/junction{
+	dir = 2;
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/obj/structure/marker_beacon/burgundy,
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"o" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 2;
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 8
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"p" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "14,13";
+	color = "#666666";
+	dir = 8
+	},
+/area/vertical_shaft)
+"q" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 2;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"r" = (
+/obj/structure/steam_vent{
+	color = "#666666"
+	},
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,30";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"s" = (
+/turf/open/floor/iron/shuttle/exploration/corner,
+/area/vertical_shaft)
+"t" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "8,52";
+	color = "#666666";
+	dir = 4
+	},
+/area/vertical_shaft)
+"u" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,30";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"v" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/junction{
+	dir = 1;
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/obj/structure/marker_beacon/burgundy,
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"w" = (
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 1
+	},
+/turf/open/floor/iron/shuttle/exploration/corner,
+/area/vertical_shaft)
+"x" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "8,62";
+	color = "#666666";
+	dir = 8
+	},
+/area/vertical_shaft)
+"y" = (
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
+/area/vertical_shaft)
+"z" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 8
+	},
+/area/vertical_shaft)
+"A" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
+/obj/structure/vertical_lamp/riser,
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "14,13";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"B" = (
+/obj/structure/decorative{
+	icon_state = "ladder11";
+	name = "ladder";
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/catwalk_floor/iron_smooth{
+	desc = null;
+	base_icon_state = "stairs-old";
+	icon_state = "stairs-old";
+	icon = 'modular_zubbers/icons/turf/floors/floors.dmi';
+	name = "ladder"
+	},
+/area/vertical_shaft)
+"C" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
+/obj/structure/vertical_lamp/riser,
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "14,13";
+	color = "#666666";
+	dir = 1
+	},
+/area/vertical_shaft)
+"D" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
+/turf/closed/indestructible/fakedoor/blast_door,
+/area/vertical_shaft)
+"E" = (
+/turf/closed/indestructible/hotelwall{
+	color = "#000000";
+	name = "darkness"
+	},
+/area/vertical_shaft)
+"F" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 9;
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"G" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 2;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"H" = (
+/obj/effect/turf_decal/stripes/white/line,
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 1
+	},
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 4
+	},
+/area/vertical_shaft)
+"I" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 10;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/corner{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"J" = (
+/obj/effect/turf_decal/stripes/white/line,
+/obj/effect/turf_decal/stripes/white/line{
+	dir = 1
+	},
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
+/area/vertical_shaft)
+"K" = (
+/turf/open/floor/iron/shuttle/exploration/corner{
+	dir = 4
+	},
+/area/vertical_shaft)
+"L" = (
+/turf/closed/wall,
+/area/vertical_shaft)
+"M" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 6;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/corner,
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"N" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 6;
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"O" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 5;
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"P" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "14,13";
+	color = "#666666";
+	dir = 4
+	},
+/area/vertical_shaft)
+"Q" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 9;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/corner{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"R" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 4;
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"S" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/obj/machinery/atmospherics/pipe/heat_exchanging/manifold{
+	mouse_opacity = 0;
+	dir = 8
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"T" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 5;
+	mouse_opacity = 0
+	},
+/obj/effect/turf_decal/stripes/white/corner{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"U" = (
+/obj/structure/vertical_hold/riser,
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"V" = (
+/turf/closed/wall/mineral/titanium/shuttle_wall/evac{
+	icon_state = "11,31";
+	color = "#666666"
+	},
+/area/vertical_shaft)
+"W" = (
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+"X" = (
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_floor,
+/turf/closed/wall,
+/area/vertical_shaft)
+"Z" = (
+/obj/machinery/atmospherics/pipe/heat_exchanging/simple{
+	dir = 10;
+	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
+	},
+/turf/open/floor/plating/elevatorshaft,
+/area/vertical_shaft)
+
+(1,1,1) = {"
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+"}
+(2,1,1) = {"
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+"}
+(3,1,1) = {"
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+L
+L
+L
+L
+L
+L
+L
+L
+L
+L
+L
+L
+L
+L
+L
+E
+E
+E
+E
+E
+E
+E
+"}
+(4,1,1) = {"
+E
+L
+L
+L
+E
+E
+E
+E
+E
+E
+L
+m
+S
+f
+f
+f
+f
+f
+f
+f
+f
+f
+S
+v
+X
+E
+E
+E
+E
+E
+E
+E
+"}
+(5,1,1) = {"
+V
+p
+b
+P
+i
+V
+V
+V
+V
+V
+V
+p
+R
+P
+V
+V
+t
+V
+i
+V
+i
+p
+R
+P
+i
+V
+V
+V
+V
+i
+V
+V
+"}
+(6,1,1) = {"
+k
+U
+W
+W
+I
+q
+q
+q
+q
+q
+q
+q
+F
+W
+W
+W
+A
+W
+W
+W
+W
+W
+Z
+q
+q
+q
+q
+q
+q
+Q
+W
+W
+"}
+(7,1,1) = {"
+w
+a
+H
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+K
+D
+s
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+K
+"}
+(8,1,1) = {"
+h
+y
+J
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+c
+D
+z
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+c
+"}
+(9,1,1) = {"
+B
+B
+B
+B
+B
+B
+B
+B
+B
+B
+B
+B
+B
+B
+B
+B
+D
+B
+B
+B
+B
+B
+B
+B
+B
+B
+B
+B
+B
+B
+B
+B
+"}
+(10,1,1) = {"
+w
+a
+H
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+K
+D
+s
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+K
+"}
+(11,1,1) = {"
+h
+y
+J
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+c
+D
+z
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+j
+c
+"}
+(12,1,1) = {"
+k
+W
+W
+W
+M
+G
+G
+G
+G
+G
+G
+G
+O
+W
+W
+W
+C
+W
+W
+W
+W
+W
+N
+G
+G
+G
+G
+G
+G
+T
+W
+W
+"}
+(13,1,1) = {"
+g
+g
+d
+g
+r
+g
+g
+g
+g
+g
+r
+p
+R
+P
+r
+g
+x
+g
+g
+g
+r
+p
+R
+u
+g
+g
+g
+g
+g
+r
+g
+g
+"}
+(14,1,1) = {"
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+L
+m
+e
+o
+o
+o
+o
+o
+o
+o
+o
+o
+e
+v
+X
+E
+E
+E
+E
+E
+E
+E
+"}
+(15,1,1) = {"
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+L
+L
+L
+L
+L
+L
+L
+L
+L
+L
+L
+L
+L
+L
+L
+E
+E
+E
+E
+E
+E
+E
+"}
+(16,1,1) = {"
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+"}
+(17,1,1) = {"
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+E
+"}

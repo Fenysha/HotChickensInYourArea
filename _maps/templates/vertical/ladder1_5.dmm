@@ -422,6 +422,15 @@
 	color = "#666666"
 	},
 /area/vertical_shaft)
+"Gi" = (
+/obj/effect/turf_decal/stripes/white/corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/stripes/white/corner,
+/turf/open/floor/iron/shuttle/exploration/side{
+	dir = 8
+	},
+/area/vertical_shaft)
 "Gu" = (
 /turf/closed/wall/mineral/titanium/shuttle_wall/evac{
 	icon_state = "8,62";
@@ -509,6 +518,9 @@
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{
 	mouse_opacity = 0
+	},
+/obj/effect/mapping_helpers/atom_injector/element_injector/platformer_grip{
+	target_type = /turf
 	},
 /turf/open/floor/plating/elevatorshaft,
 /area/vertical_shaft)
@@ -767,7 +779,7 @@ rA
 rA
 rA
 rA
-rA
+MD
 rA
 "}
 (6,1,1) = {"
@@ -844,7 +856,7 @@ FT
 FT
 aY
 yy
-pv
+Gi
 yy
 yy
 pv
@@ -1039,7 +1051,7 @@ Gg
 Gg
 Gg
 Gg
-Gg
+Gu
 Gg
 "}
 (14,1,1) = {"

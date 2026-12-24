@@ -527,7 +527,7 @@
 	pixel_x = -7;
 	pixel_y = 7;
 	name = "frantically written note";
-	default_raw_text = "I'm going up. I can't stay here any longer--<br><br>I tried. As nice as the coffee machine's stale water supply is, I'm running out of food.<br><br>The hand didn't even bother knocking on the window tonight - it just opened the damn airlock and dragged itself in.<br>Motherfucker nearly dragged me away. Spent a few bullets.<br>Scratched me leg a bit. It'll be alright.<br><br>Dave<br><br>____________<br><br>Returned back down here. Shit's fucked up there. My hands are all bruised.<br><br>It was nice visiting my old hiding spot. I'm taking the leftover supplies I had here and going back up. We made an encampment.<br><br>I'm not alone.<br><br>Neither are you.<br><br><font face="Ink Free", size=8, color="red">NEITHER ARE YOU</font>"
+	default_raw_text = "I'm going up. I can't stay here any longer--<br><br>I tried. As nice as the coffee machine's stale water supply is, I'm running out of food.<br><br>The hand didn't even bother knocking on the window tonight - it just opened the damn airlock and dragged itself in.<br>Motherfucker nearly dragged me away. Spent a few bullets.<br>Scratched me leg a bit. It'll be alright.<br><br>Dave<br><br>____________<br><br>Returned back down here. Shit's fucked up there. My hands are all bruised.<br><br>It was nice visiting my old hiding spot. I'm taking the leftover supplies I had here and going back up. We made an encampment.<br><br>I'm not alone.<br><br>Neither are you.<br><br><font face="InkFree", size=8, color="red">NEITHER ARE YOU</font>"
 	},
 /obj/effect/decal/cleanable/blood/drip{
 	pixel_x = 0;
